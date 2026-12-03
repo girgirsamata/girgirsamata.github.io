@@ -1,6 +1,6 @@
 // GırgırŞamata: champion → augment → best items.
-// Data comes from data/*.json (built by Tools/veri-guncelle.mjs). Efficiency numbers below are placeholders until the
-// real calculation is written (see score()).
+// Data comes from data/*.json (Tools/veri-guncelle.mjs). Efficiency comes from data/verim.json (Tools/verim-hesapla.mjs):
+// only augments whose effect depends on item stats are listed, with the stats each item gains from them.
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -11,21 +11,20 @@
   let A = [], I = [], C = [], M = {}, ITEM = new Map(), AUG = new Map();
   const S = { champ: localStorage.getItem("gs.champ") || "Teemo", tab: "verim", cq: "", aq: "", rar: "all", sort: "eff", open: null };
 
-  // ---------------------------------------------------------------- placeholder scores
-  const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; };
-  const memo = new Map();
-  function top8(aug, champ) {
-    const key = aug.id + "|" + (champ || "");
-    if (memo.has(key)) return memo.get(key);
-    const list = I.map((it) => {
-      const base = hash(aug.id + ":" + it.id);
-      const fit = champ ? 0.55 + 0.45 * hash(champ + "|" + it.id) : 1;
-      return { it, p: Math.round(28 + 70 * Math.pow(base * fit, 0.7) * (0.6 + 0.4 * hash("a" + aug.id))) };
-    }).sort((a, b) => b.p - a.p).slice(0, 8);
-    memo.set(key, list);
-    return list;
-  }
-  const augScore = (aug, champ) => Math.round(25 + 73 * Math.pow(hash(champ + "#" + aug.id), 0.8));
+  // ---------------------------------------------------------------- efficiency (data/verim.json)
+  let VERIM = {};
+  const top8 = (aug) => VERIM[aug.id] || [];
+  const STAT_TR = {
+    ad: ["Saldırı Gücü"], ap: ["Yetenek Gücü"], as: ["Saldırı Hızı", true], hp: ["Can"], armor: ["Zırh"], mr: ["Büyü Direnci"],
+    crit: ["Kritik Vuruş İhtimali", true], ah: ["Yetenek Hızı"], lethality: ["Öldürücülük"], hsp: ["İyileştirme ve Kalkan Gücü", true],
+    mana: ["Mana"], ms: ["Hareket Hızı"],
+  };
+  const num = (v) => String(Math.round(Math.abs(v) * 10) / 10).replace(".", ",");
+  const gainHTML = (g) => Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
+    const [label, pct] = STAT_TR[k] || [k];
+    return `<div class="${v < 0 ? "loss" : "gain"}">${v < 0 ? "−" : "+"}${pct ? "%" : ""}${num(v)} ${label}</div>`;
+  }).join("");
+  const pTxt = (p) => String(p).replace(".", ",");
 
   // ---------------------------------------------------------------- game text → HTML
   function game(s) {
@@ -135,7 +134,7 @@
     S.champ = id; localStorage.setItem("gs.champ", id);
     $("strip").querySelectorAll(".ch").forEach((x) => x.classList.toggle("on", x === btn));
     renderHero(true);
-    if (S.tab === "tier") renderTiers(); else refreshOpenRows();
+
   }
   $("cq").addEventListener("input", (e) => { S.cq = e.target.value; renderStrip(); });
   $("strip").addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); $("strip").scrollLeft += e.deltaY; } }, { passive: false });
@@ -155,7 +154,7 @@
     document.querySelectorAll(".pane").forEach((x) => x.classList.toggle("on", x.id === "pane-" + t));
     document.querySelector(".toolbar").classList.toggle("tiermode", t === "tier");
     moveInk();
-    if (t === "tier") renderTiers(); else renderAugs();
+    renderAugs();
   }
   addEventListener("resize", moveInk);
 
@@ -164,13 +163,13 @@
     const opts = [["all", "Tümü"], ["silver", "Gümüş"], ["gold", "Altın"], ["prism", "Prizmatik"]];
     $("chips").innerHTML = opts.map(([k, n]) => `<button class="chip ${S.rar === k ? "on" : ""}" data-r="${k}">${k !== "all" ? `<span class="dot" style="background:var(--r-${k})"></span>` : ""}${n}</button>`).join("");
   }
-  const rerender = () => (S.tab === "tier" ? renderTiers() : renderAugs());
+  const rerender = () => renderAugs();
   $("chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; S.rar = b.dataset.r; renderChips(); rerender(); });
   $("aq").addEventListener("input", (e) => { S.aq = e.target.value; rerender(); });
   $("sort").addEventListener("change", (e) => { S.sort = e.target.value; renderAugs(); });
   function filtered() {
     const q = S.aq.toLocaleLowerCase("tr");
-    return A.filter((a) => (S.rar === "all" || a.r === S.rar) && (!q || a._q.includes(q)));
+    return A.filter((a) => VERIM[a.id]?.length && (S.rar === "all" || a.r === S.rar) && (!q || a._q.includes(q)));
   }
 
   // ---------------------------------------------------------------- augment list
@@ -178,10 +177,12 @@
   const ARROW = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d < 0 ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}"/></svg>`;
 
   function itemCard(x, i) {
+    const it = ITEM.get(x.id);
     const el = document.createElement("div");
-    el.className = "item"; el.dataset.tip = "item"; el.dataset.id = x.it.id;
-    el.appendChild(img(itemImg(x.it.id), x.it.n, "ico"));
-    el.insertAdjacentHTML("beforeend", `<span class="rank">#${i + 1}</span><div class="iname">${x.it.n}</div><div class="eff" style="--p:${x.p}"><span class="eff-num">%${x.p}</span></div><div class="bar eff" style="--p:${x.p}"><i></i></div>`);
+    el.className = "item"; el.dataset.tip = "item"; el.dataset.id = x.id;
+    el.appendChild(img(itemImg(x.id), it.n, "ico"));
+    const w = Math.min(100, x.p);
+    el.insertAdjacentHTML("beforeend", `<span class="rank">#${i + 1}</span><div class="iname">${it.n}</div><div class="eff" style="--p:${w}"><span class="eff-num">%${pTxt(x.p)}</span></div><div class="bar eff" style="--p:${w}"><i></i></div><div class="gains">${gainHTML(x.g)}</div>`);
     return el;
   }
   function rowEl(title, list, c) {
@@ -198,15 +199,7 @@
   function fillBody(li, a) {
     const inner = li.querySelector(".ainner"); inner.innerHTML = "";
     inner.insertAdjacentHTML("beforeend", `<div class="afull" data-r="${a.r}">${game(a.t || a.d)}</div>`);
-    const c = champ();
     inner.appendChild(rowEl("En verimli eşyalar", top8(a)));
-    inner.appendChild(rowEl(`${c.n} için en verimli`, top8(a, c.id), c));
-  }
-  function refreshOpenRows() {
-    const li = document.querySelector(".aug.open"); if (!li) return;
-    const a = AUG.get(li.dataset.id);
-    li.classList.remove("open");
-    setTimeout(() => { fillBody(li, a); void li.offsetWidth; li.classList.add("open"); }, 300);
   }
   function renderAugs() {
     let list = filtered();
@@ -225,8 +218,8 @@
           <span class="peek"></span>${CHEV}
         </button><div class="abody"><div><div class="ainner"></div></div></div>`;
       const peek = li.querySelector(".peek");
-      t.slice(0, 3).forEach((x) => { const im = img(itemImg(x.it.id), x.it.n, "ico"); im.dataset.tip = "item"; im.dataset.id = x.it.id; peek.appendChild(im); });
-      peek.insertAdjacentHTML("beforeend", `<b>%${t[0].p}</b>`);
+      t.slice(0, 3).forEach((x) => { const im = img(itemImg(x.id), ITEM.get(x.id).n, "ico"); im.dataset.tip = "item"; im.dataset.id = x.id; peek.appendChild(im); });
+      peek.insertAdjacentHTML("beforeend", `<b>%${pTxt(t[0].p)}</b>`);
       li.querySelector(".ahead").onclick = () => toggle(li, a);
       frag.appendChild(li);
       if (S.open === a.id) { fillBody(li, a); requestAnimationFrame(() => li.classList.add("open")); }
@@ -241,31 +234,6 @@
     void li.offsetWidth; li.classList.add("open");
     setTimeout(() => { const r = li.getBoundingClientRect(); if (r.bottom > innerHeight - 30) scrollBy({ top: Math.min(r.top - 90, r.bottom - innerHeight + 40), behavior: "smooth" }); }, 480);
   }
-
-  // ---------------------------------------------------------------- tier list
-  function renderTiers() {
-    const c = champ();
-    const rows = TIERS.map(([t]) => ({ t, list: [] }));
-    for (const a of filtered()) {
-      const p = augScore(a, c.id);
-      rows[TIERS.findIndex(([, min]) => p >= min)].list.push({ a, p });
-    }
-    $("tiers").innerHTML = rows.map(({ t, list }, ri) => `
-      <div class="tier enter" data-t="${t}" style="--i:${ri}">
-        <div class="tier-label">${t}</div>
-        <div class="tier-items">${list.sort((x, y) => y.p - x.p).map(({ a, p }) => `<button class="ta" data-tip="aug" data-id="${a.id}">${augIcon(a)}<b>%${p}</b></button>`).join("") || '<span class="tier-empty"></span>'}</div>
-      </div>`).join("");
-  }
-  $("tiers").addEventListener("click", (e) => {
-    const b = e.target.closest(".ta"); if (!b) return;
-    hideTip();
-    S.open = b.dataset.id;
-    setTab("verim");
-    requestAnimationFrame(() => {
-      const li = document.querySelector(`.aug[data-id="${CSS.escape(S.open)}"]`);
-      if (li) setTimeout(() => li.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
-    });
-  });
 
   // ---------------------------------------------------------------- item rows: swipe, drag, arrows
   function wireTrack(tr, arrows) {
@@ -305,8 +273,8 @@
   // ---------------------------------------------------------------- start
   const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
   const load = (f) => fetch(`data/${f}?${stamp}`).then((r) => r.json());
-  Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json")]).then(([a, i, c, m]) => {
-    A = a; I = i; C = c; M = m;
+  Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json")]).then(([a, i, c, m, v]) => {
+    A = a; I = i; C = c; M = m; VERIM = v;
     for (const x of A) { x._short = game(x.d).replace(/<br>/g, " "); x._q = (x.n + " " + plain(x.d)).toLocaleLowerCase("tr"); AUG.set(x.id, x); }
     for (const x of I) ITEM.set(x.id, x);
     if (!C.some((x) => x.id === S.champ)) S.champ = C[0].id;
