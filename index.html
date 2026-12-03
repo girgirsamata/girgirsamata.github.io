@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GırgırŞamata</title>
-<link rel="icon" href="img/logo.svg?b=20261203234231" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?b=20261203234231">
+<link rel="icon" href="img/logo.svg?b=20261203235816" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?b=20261203235816">
 </head>
 <body>
 <div class="bgfx"></div>
 
 <header class="topbar">
   <a class="brand" href="#">
-    <img class="mark" src="img/logo.svg?b=20261203234231" alt="">
+    <img class="mark" src="img/logo.svg?b=20261203235816" alt="">
     <span><b>GırgırŞamata</b><small>Sonsuz Eğlence...</small></span>
   </a>
   <nav class="nav" id="nav">
@@ -65,6 +65,11 @@
   <div class="page" id="page-mini" hidden>
     <h2 class="ptitle">Mini Oyunlar</h2>
     <div class="games">
+      <a class="game-card play" href="#bilmece">
+        <div class="game-art bl-art"><span class="ok"></span><span class="part"></span><span class="no"></span><span class="ok"></span></div>
+        <h3>Şampiyon Bilmecesi</h3>
+        <span class="soon">Oyna</span>
+      </a>
       <div class="game-card">
         <div class="game-art"><span></span><span></span><span></span></div>
         <h3>Hangisi Daha Verimli?</h3>
@@ -72,10 +77,33 @@
       </div>
     </div>
   </div>
+
+  <div class="page" id="page-bilmece" hidden>
+    <div class="bl-top">
+      <h2 class="ptitle">Şampiyon Bilmecesi</h2>
+      <div class="seg" id="blmode"><button data-m="gunluk">Günün Bilmecesi</button><button data-m="sonsuz">Sonsuz</button></div>
+    </div>
+    <div class="bl-info" id="blinfo"></div>
+    <div class="bl-input" id="blinput">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="blq" placeholder="Şampiyon adı yaz" autocomplete="off" spellcheck="false">
+      </label>
+      <ul class="bl-list" id="bllist" hidden></ul>
+    </div>
+    <div class="bl-win" id="blwin" hidden></div>
+    <div class="bl-gridwrap" id="blgridwrap" hidden><div class="bl-grid" id="blgrid"></div></div>
+    <div class="bl-legend">
+      <span><i class="ok"></i>Doğru</span><span><i class="part"></i>Kısmi</span><span><i class="no"></i>Yanlış</span>
+      <span><i class="no up"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 4 12h5v9h6v-9h5z"/></svg></i>Daha yüksek</span>
+      <span><i class="no down"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 4 12h5v9h6v-9h5z"/></svg></i>Daha düşük</span>
+    </div>
+  </div>
 </main>
 
 <div class="ltt" id="tip" role="tooltip"></div>
 
-<script src="js/app.js?b=20261203234231"></script>
+<script src="js/app.js?b=20261203235816"></script>
+<script type="module" src="js/bilmece.js?b=20261203235816"></script>
 </body>
 </html>

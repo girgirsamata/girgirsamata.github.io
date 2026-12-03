@@ -16,8 +16,9 @@
   const top8 = (aug) => VERIM[aug.id] || [];
   const STAT_TR = {
     ad: ["Saldırı Gücü"], ap: ["Yetenek Gücü"], as: ["Saldırı Hızı", true], hp: ["Can"], armor: ["Zırh"], mr: ["Büyü Direnci"],
-    crit: ["Kritik Vuruş İhtimali", true], ah: ["Yetenek Hızı"], lethality: ["Öldürücülük"], hsp: ["İyileştirme ve Kalkan Gücü", true],
-    mana: ["Mana"], ms: ["Hareket Hızı"],
+    crit: ["Kritik Vuruş İhtimali", true], ah: ["Yetenek Hızı"], lethality: ["Zırh Deşme"], hsp: ["İyileştirme ve Kalkan Gücü", true],
+    mana: ["Mana"], ms: ["Hareket Hızı"], msp: ["Hareket Hızı", true], critdmg: ["Kritik Vuruş Hasarı", true], mpen: ["Büyü Nüfuzu"],
+    arpen: ["Zırh Delme", true], mpenp: ["Büyü Nüfuzu", true], ls: ["Can Çalma", true], omni: ["Mutlak Sömürü", true],
   };
   const num = (v) => String(Math.round(Math.abs(v) * 10) / 10).replace(".", ",");
   const gainHTML = (g) => Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
@@ -259,8 +260,9 @@
 
   // ---------------------------------------------------------------- pages
   function route() {
-    const page = location.hash === "#mini" ? "mini" : "bulucu";
-    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.page === page));
+    const page = { "#mini": "mini", "#bilmece": "bilmece" }[location.hash] || "bulucu";
+    const navPage = page === "bilmece" ? "mini" : page;
+    document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.page === navPage));
     document.querySelectorAll(".page").forEach((p) => {
       const on = p.id === "page-" + page;
       if (on && p.hidden) { p.hidden = false; p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; }
