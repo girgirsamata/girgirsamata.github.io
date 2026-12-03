@@ -34,7 +34,7 @@
     const [label, pct] = STAT_TR[k] || [k];
     return `<div class="${v < 0 ? "loss" : "gain"}">${v < 0 ? "−" : "+"}${pct ? "%" : ""}${num(v)} ${label}</div>`;
   }).join("");
-  const pTxt = (p) => String(p).replace(".", ",");
+  const pTxt = (p) => (p < 0 ? "−%" : "%") + String(Math.abs(p)).replace(".", ",");
 
   // ---------------------------------------------------------------- game text → HTML
   function game(s) {
@@ -191,8 +191,8 @@
     const el = document.createElement("div");
     el.className = "item"; el.dataset.tip = "item"; el.dataset.id = x.id;
     el.appendChild(img(itemImg(x.id), it.n, "ico"));
-    const w = Math.min(100, x.p);
-    el.insertAdjacentHTML("beforeend", `<span class="rank">#${i + 1}</span><div class="iname">${it.n}</div><div class="eff" style="--p:${w}"><span class="eff-num">%${pTxt(x.p)}</span></div><div class="bar eff" style="--p:${w}"><i></i></div><div class="gains">${gainHTML(x.g)}</div>`);
+    const w = Math.max(0, Math.min(100, x.p));
+    el.insertAdjacentHTML("beforeend", `<span class="rank">#${i + 1}</span><div class="iname">${it.n}</div><div class="eff" style="--p:${w}"><span class="eff-num">${pTxt(x.p)}</span></div><div class="bar eff" style="--p:${w}"><i></i></div><div class="gains">${gainHTML(x.g)}</div>`);
     return el;
   }
   function rowEl(title, list, c) {
@@ -232,7 +232,7 @@
         </button><div class="abody"><div><div class="ainner"></div></div></div>`;
       const peek = li.querySelector(".peek");
       t.slice(0, 3).forEach((x) => { const im = img(itemImg(x.id), ITEM.get(x.id).n, "ico"); im.dataset.tip = "item"; im.dataset.id = x.id; peek.appendChild(im); });
-      peek.insertAdjacentHTML("beforeend", `<b>%${pTxt(t[0].p)}</b>`);
+      peek.insertAdjacentHTML("beforeend", `<b>${pTxt(t[0].p)}</b>`);
       li.querySelector(".ahead").onclick = () => toggle(li, a);
       frag.appendChild(li);
       if (S.open === a.id) { fillBody(li, a); requestAnimationFrame(() => li.classList.add("open")); }
@@ -270,7 +270,7 @@
         const b = document.createElement("button");
         const own = best(a);
         b.type = "button"; b.className = "ttile"; b.dataset.tip = "aug"; b.dataset.id = a.id; b.dataset.r = a.r;
-        b.innerHTML = `${augIcon(a)}<span class="tname">${a.n}</span>${own.length ? `<b class="tpct">%${pTxt(own[0].p)}</b>` : ""}`;
+        b.innerHTML = `${augIcon(a)}<span class="tname">${a.n}</span>${own.length ? `<b class="tpct">${pTxt(own[0].p)}</b>` : ""}`;
         b.onclick = () => (own.length ? openVerim(a.id) : showTip(b));
         grid.appendChild(b);
       }

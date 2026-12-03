@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#000}iframe{width:1280px;height:1500px;border:0}</style></head>
+<body><iframe id="f"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+localStorage.setItem("gs.champ", q.get("c") || "Teemo");
+const f = document.getElementById("f");
+f.src = "index.html";
+f.onload = () => {
+  const tryOpen = (n) => {
+    const d = f.contentDocument, li = d.querySelector('.aug[data-id="' + (q.get("a") || "TickleMonster") + '"]');
+    if (!li) { if (n < 60) setTimeout(() => tryOpen(n + 1), 100); return; }
+    li.querySelector(".ahead").click();
+    setTimeout(() => { li.scrollIntoView({ block: "start" }); f.contentWindow.scrollBy(0, -10); }, 700);
+  };
+  tryOpen(0);
+};
+</script></body></html>
