@@ -209,7 +209,8 @@
     const inner = li.querySelector(".ainner"); inner.innerHTML = "";
     inner.insertAdjacentHTML("beforeend", `<div class="afull" data-r="${a.r}">${game(a.t || a.d)}</div>`);
     const c = champ(), own = best(a);
-    inner.appendChild(CV ? rowEl(`${c.n} için en verimli eşyalar`, own, c) : rowEl("En verimli eşyalar", own));
+    if (CV) inner.appendChild(rowEl(`${c.n} için en verimli eşyalar`, own, c));
+    if (top8(a).length) inner.appendChild(rowEl(CV ? "Genel en verimli eşyalar" : "En verimli eşyalar", top8(a)));
   }
   function renderAugs() {
     let list = filtered();
