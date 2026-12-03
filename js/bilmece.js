@@ -58,7 +58,7 @@ function rowEl(id, animate) {
   const c = BY.get(id), a = BY.get(G.a);
   const row = document.createElement("div");
   row.className = "bl-row"; row.dataset.id = id;
-  const tiles = [`<div class="bl-tile champ" title="${c.n}"><img src="${champImg(id)}" alt="${c.n}" draggable="false">${badge(id)}</div>`];
+  const tiles = [`<div class="bl-tile champ ${id === G.a ? "ok" : "no"}" title="${c.n}"><img src="${champImg(id)}" alt="${c.n}" draggable="false">${badge(id)}</div>`];
   for (const [, key] of COLS.slice(1)) {
     const r = cell(c, a, key);
     tiles.push(`<div class="bl-tile ${r.cls}${r.dir ? (r.dir > 0 ? " up" : " down") : ""}">${r.dir ? `<i class="bl-arrow">${ARROW}</i>` : ""}<span>${r.txt}</span></div>`);

@@ -1,6 +1,7 @@
 // GırgırŞamata: champion → augment → best items.
-// Data comes from data/*.json (Tools/veri-guncelle.mjs). Efficiency comes from data/verim.json (Tools/verim-hesapla.mjs):
-// only augments whose effect depends on item stats are listed, with the stats each item gains from them.
+// Data comes from data/*.json (Tools/veri-guncelle.mjs). Efficiency comes from data/verim.json and, for the selected
+// champion, data/verim-sampiyon/<id>.json (Tools/verim-hesapla.mjs): only augments whose effect depends on item stats are
+// listed, ranked by what they give the selected champion through the items that suit it.
 
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -12,8 +13,15 @@
   const S = { champ: localStorage.getItem("gs.champ") || "Teemo", tab: "verim", cq: "", aq: "", rar: "all", sort: "eff", open: null };
 
   // ---------------------------------------------------------------- efficiency (data/verim.json)
-  let VERIM = {};
+  let VERIM = {}, CV = null;
   const top8 = (aug) => VERIM[aug.id] || [];
+  // the selected champion's list; the general one only while the champion's file is missing
+  const best = (aug) => (CV ? CV.aug[aug.id] || [] : top8(aug));
+  let cvToken = 0;
+  function loadChampVerim(id) {
+    const t = ++cvToken;
+    return load(`verim-sampiyon/${id}.json`).catch(() => null).then((d) => { if (t === cvToken) CV = d; });
+  }
   const STAT_TR = {
     ad: ["Saldırı Gücü"], ap: ["Yetenek Gücü"], as: ["Saldırı Hızı", true], hp: ["Can"], armor: ["Zırh"], mr: ["Büyü Direnci"],
     crit: ["Kritik Vuruş İhtimali", true], ah: ["Yetenek Hızı"], lethality: ["Zırh Deşme"], hsp: ["İyileştirme ve Kalkan Gücü", true],
@@ -135,7 +143,7 @@
     S.champ = id; localStorage.setItem("gs.champ", id);
     $("strip").querySelectorAll(".ch").forEach((x) => x.classList.toggle("on", x === btn));
     renderHero(true);
-
+    loadChampVerim(id).then(() => { if (S.champ === id) renderAugs(); });
   }
   $("cq").addEventListener("input", (e) => { S.cq = e.target.value; renderStrip(); });
   $("strip").addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); $("strip").scrollLeft += e.deltaY; } }, { passive: false });
@@ -170,7 +178,7 @@
   $("sort").addEventListener("change", (e) => { S.sort = e.target.value; renderAugs(); });
   function filtered() {
     const q = S.aq.toLocaleLowerCase("tr");
-    return A.filter((a) => VERIM[a.id]?.length && (S.rar === "all" || a.r === S.rar) && (!q || a._q.includes(q)));
+    return A.filter((a) => best(a).length && (S.rar === "all" || a.r === S.rar) && (!q || a._q.includes(q)));
   }
 
   // ---------------------------------------------------------------- augment list
@@ -200,17 +208,18 @@
   function fillBody(li, a) {
     const inner = li.querySelector(".ainner"); inner.innerHTML = "";
     inner.insertAdjacentHTML("beforeend", `<div class="afull" data-r="${a.r}">${game(a.t || a.d)}</div>`);
-    inner.appendChild(rowEl("En verimli eşyalar", top8(a)));
+    const c = champ(), own = best(a);
+    inner.appendChild(CV ? rowEl(`${c.n} için en verimli eşyalar`, own, c) : rowEl("En verimli eşyalar", own));
   }
   function renderAugs() {
     let list = filtered();
-    if (S.sort === "eff") list.sort((a, b) => top8(b)[0].p - top8(a)[0].p || a.n.localeCompare(b.n, "tr"));
+    if (S.sort === "eff") list.sort((a, b) => best(b)[0].p - best(a)[0].p || a.n.localeCompare(b.n, "tr"));
     if (S.sort === "name") list.sort((a, b) => a.n.localeCompare(b.n, "tr"));
     if (S.sort === "rar") list.sort((a, b) => RAR_ORDER[a.r] - RAR_ORDER[b.r] || a.n.localeCompare(b.n, "tr"));
     const ul = $("augs"); ul.innerHTML = "";
     const frag = document.createDocumentFragment();
     list.forEach((a, i) => {
-      const t = top8(a);
+      const t = best(a);
       const li = document.createElement("li");
       li.className = "aug" + (i < 18 ? " enter" : ""); li.dataset.r = a.r; li.dataset.id = a.id; li.style.setProperty("--i", i);
       li.innerHTML = `<button class="ahead" type="button">
@@ -275,11 +284,12 @@
   // ---------------------------------------------------------------- start
   const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
   const load = (f) => fetch(`data/${f}?${stamp}`).then((r) => r.json());
-  Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json")]).then(([a, i, c, m, v]) => {
+  Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json")]).then(async ([a, i, c, m, v]) => {
     A = a; I = i; C = c; M = m; VERIM = v;
+    if (!C.some((x) => x.id === S.champ)) S.champ = C[0].id;
+    await loadChampVerim(S.champ);
     for (const x of A) { x._short = game(x.d).replace(/<br>/g, " "); x._q = (x.n + " " + plain(x.d)).toLocaleLowerCase("tr"); AUG.set(x.id, x); }
     for (const x of I) ITEM.set(x.id, x);
-    if (!C.some((x) => x.id === S.champ)) S.champ = C[0].id;
     renderHero(false); renderStrip(); renderChips(); renderAugs(); route();
     document.fonts.ready.then(moveInk);
   });

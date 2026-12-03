@@ -375,6 +375,9 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .bl-tile span { position: relative; overflow-wrap: anywhere; }
 .bl-tile.champ { padding: 0; background: var(--surface-2); border: 1px solid var(--accent); }
 .bl-tile.champ img { width: 100%; height: 100%; object-fit: cover; }
+.bl-tile.champ.ok, .bl-tile.champ.no { padding: 4px; border-color: rgba(0,0,0,.35); }
+.bl-tile.champ.ok { background: linear-gradient(180deg, #2fae62, #1d7f45); }
+.bl-tile.champ.no { background: linear-gradient(180deg, #c8423b, #93261f); }
 .bl-count {
   position: absolute; right: 3px; bottom: 3px; display: flex; align-items: center; gap: 3px; padding: 1px 5px 1px 4px;
   background: rgba(1,10,19,.86); border: 1px solid rgba(200,170,110,.55); font-size: 11.5px; font-weight: 700; color: var(--text);
