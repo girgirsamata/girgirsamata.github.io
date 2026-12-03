@@ -7,13 +7,13 @@
   const $ = (id) => document.getElementById(id);
   const RAR = { silver: "Gümüş", gold: "Altın", prism: "Prizmatik" };
   const RAR_ORDER = { prism: 0, gold: 1, silver: 2 };
-  const TIERS = [["A", 85], ["B", 70], ["C", 55], ["D", 40], ["F", -1]];
+  const TIERS = ["S+", "S", "A", "B", "C", "D", "?"];
 
   let A = [], I = [], C = [], M = {}, ITEM = new Map(), AUG = new Map();
   const S = { champ: localStorage.getItem("gs.champ") || "Teemo", tab: "verim", cq: "", aq: "", rar: "all", sort: "eff", open: null };
 
   // ---------------------------------------------------------------- efficiency (data/verim.json)
-  let VERIM = {}, CV = null;
+  let VERIM = {}, CV = null, TIER = null;
   const top8 = (aug) => VERIM[aug.id] || [];
   // the selected champion's list; the general one only while the champion's file is missing
   const best = (aug) => (CV ? CV.aug[aug.id] || [] : top8(aug));
@@ -213,6 +213,7 @@
     if (top8(a).length) inner.appendChild(rowEl(CV ? "Genel en verimli eşyalar" : "En verimli eşyalar", top8(a)));
   }
   function renderAugs() {
+    if (S.tab === "tier") return renderTier();
     let list = filtered();
     if (S.sort === "eff") list.sort((a, b) => best(b)[0].p - best(a)[0].p || a.n.localeCompare(b.n, "tr"));
     if (S.sort === "name") list.sort((a, b) => a.n.localeCompare(b.n, "tr"));
@@ -244,6 +245,42 @@
     S.open = a.id; fillBody(li, a);
     void li.offsetWidth; li.classList.add("open");
     setTimeout(() => { const r = li.getBoundingClientRect(); if (r.bottom > innerHeight - 30) scrollBy({ top: Math.min(r.top - 90, r.bottom - innerHeight + 40), behavior: "smooth" }); }, 480);
+  }
+
+  // ---------------------------------------------------------------- tier list (data/tier.json: Tools/tier-verisi.mjs)
+  function renderTier() {
+    const box = $("tiers"); box.innerHTML = "";
+    if (!TIER) return;
+    const q = S.aq.toLocaleLowerCase("tr");
+    const groups = new Map(TIERS.map((t) => [t, []]));
+    for (const a of A) {
+      if ((S.rar !== "all" && a.r !== S.rar) || (q && !a._q.includes(q))) continue;
+      groups.get(TIER.t[a.id]?.t || "?").push(a);
+    }
+    let n = 0;
+    for (const [t, list] of groups) {
+      if (!list.length) continue;
+      list.sort((x, y) => (TIER.t[y.id]?.s ?? 0) - (TIER.t[x.id]?.s ?? 0) || x.n.localeCompare(y.n, "tr"));
+      const row = document.createElement("div");
+      row.className = "trow enter"; row.dataset.t = t; row.style.setProperty("--i", n++);
+      row.innerHTML = `<div class="tlabel"><span>${t}</span></div><div class="tgrid"></div>`;
+      const grid = row.querySelector(".tgrid");
+      for (const a of list) {
+        const b = document.createElement("button");
+        const own = best(a);
+        b.type = "button"; b.className = "ttile"; b.dataset.tip = "aug"; b.dataset.id = a.id; b.dataset.r = a.r;
+        b.innerHTML = `${augIcon(a)}<span class="tname">${a.n}</span>${own.length ? `<b class="tpct">%${pTxt(own[0].p)}</b>` : ""}`;
+        b.onclick = () => (own.length ? openVerim(a.id) : showTip(b));
+        grid.appendChild(b);
+      }
+      box.appendChild(row);
+    }
+    $("tsrc").innerHTML = TIER.kaynak.map((k) => `<a href="${k.url}" target="_blank" rel="noopener">${k.ad}</a>`).join(" · ");
+  }
+  function openVerim(id) {
+    hideTip();
+    S.open = id; setTab("verim");
+    requestAnimationFrame(() => { const li = $("augs").querySelector(`.aug[data-id="${id}"]`); if (li) li.scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
 
   // ---------------------------------------------------------------- item rows: swipe, drag, arrows
@@ -285,8 +322,8 @@
   // ---------------------------------------------------------------- start
   const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
   const load = (f) => fetch(`data/${f}?${stamp}`).then((r) => r.json());
-  Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json")]).then(async ([a, i, c, m, v]) => {
-    A = a; I = i; C = c; M = m; VERIM = v;
+  Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json"), load("tier.json").catch(() => null)]).then(async ([a, i, c, m, v, t]) => {
+    A = a; I = i; C = c; M = m; VERIM = v; TIER = t;
     if (!C.some((x) => x.id === S.champ)) S.champ = C[0].id;
     await loadChampVerim(S.champ);
     for (const x of A) { x._short = game(x.d).replace(/<br>/g, " "); x._q = (x.n + " " + plain(x.d)).toLocaleLowerCase("tr"); AUG.set(x.id, x); }
