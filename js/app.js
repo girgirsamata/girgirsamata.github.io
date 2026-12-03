@@ -270,7 +270,7 @@
         const b = document.createElement("button");
         const own = best(a);
         b.type = "button"; b.className = "ttile"; b.dataset.tip = "aug"; b.dataset.id = a.id; b.dataset.r = a.r;
-        b.innerHTML = `${augIcon(a)}<span class="tname">${a.n}</span>${own.length ? `<b class="tpct">${pTxt(own[0].p)}</b>` : ""}`;
+        b.innerHTML = `${augIcon(a)}<span class="tname">${a.n}</span>`;
         b.onclick = () => (own.length ? openVerim(a.id) : showTip(b));
         grid.appendChild(b);
       }
