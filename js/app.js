@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const RAR = { silver: "Gümüş", gold: "Altın", prism: "Prizmatik" };
   const RAR_ORDER = { prism: 0, gold: 1, silver: 2 };
-  const TIERS = ["S+", "S", "A", "B", "C", "D", "?"];
+  const TIERS = ["S+", "S", "A", "B", "C", "D", "?", "???"];
 
   let A = [], I = [], C = [], M = {}, ITEM = new Map(), AUG = new Map();
   const S = { champ: localStorage.getItem("gs.champ") || "Teemo", tab: "verim", cq: "", aq: "", rar: "all", sort: "eff", open: null };
@@ -256,7 +256,7 @@
     const groups = new Map(TIERS.map((t) => [t, []]));
     for (const a of A) {
       if ((S.rar !== "all" && a.r !== S.rar) || (q && !a._q.includes(q))) continue;
-      groups.get(TIER.t[a.id]?.t || "?").push(a);
+      (groups.get(TIER.t[a.id]?.t) || groups.get("?")).push(a);
     }
     let n = 0;
     for (const [t, list] of groups) {
