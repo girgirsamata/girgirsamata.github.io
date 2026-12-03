@@ -27,6 +27,7 @@
     crit: ["Kritik Vuruş İhtimali", true], ah: ["Yetenek Hızı"], lethality: ["Zırh Deşme"], hsp: ["İyileştirme ve Kalkan Gücü", true],
     mana: ["Mana"], ms: ["Hareket Hızı"], msp: ["Hareket Hızı", true], critdmg: ["Kritik Vuruş Hasarı", true], mpen: ["Büyü Nüfuzu"],
     arpen: ["Zırh Delme", true], mpenp: ["Büyü Nüfuzu", true], ls: ["Can Çalma", true], omni: ["Mutlak Sömürü", true],
+    onhit: ["İsabet Etkileri", true],
   };
   const num = (v) => String(Math.round(Math.abs(v) * 10) / 10).replace(".", ",");
   const gainHTML = (g) => Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
