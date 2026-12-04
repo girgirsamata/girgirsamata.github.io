@@ -130,9 +130,28 @@ function submit(id) {
   $("blgridwrap").hidden = false;
   g.insertBefore(rowEl(id, true), g.children[1] || null);
   const correct = id === G.a;
-  if (correct) { $("blinput").hidden = true; setTimeout(() => renderWin(true), COLS.length * FLIP_MS + 450); }
+  if (correct) { $("blinput").hidden = true; setTimeout(() => renderWin(true), COLS.length * FLIP_MS + 450); kaydet(); }
   if (S.mode === "gunluk") send(id);
 }
+
+// ---------------------------------------------------------------- profil: biten tur girişli hesaba yazılır
+// Günlük tur girişsiz bitirildiyse, aynı gün giriş yapılınca da yazılır (sunucu hesap başına günde bir tur sayar).
+function kaydet() {
+  const H = window.GSH;
+  if (!H?.durum.giris) return;
+  const tur = S.mode === "gunluk" ? { mod: "gunluk", gun: G.day, tahminler: G.g } : { mod: "sonsuz", hedef: G.a, tahminler: G.g };
+  H.bilmeceKaydet(tur).then(() => { if (S.mode === "gunluk") localStorage.setItem("gs.bil.yazildi", `${H.durum.uid}|${G.day}`); }).catch(() => {});
+}
+addEventListener("gs-hesap", () => {
+  const H = window.GSH;
+  if (!H?.durum.giris) return;
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem("gs.bil.gunluk") || "null"); } catch {}
+  if (!st || st.day !== today() || !st.a || !st.g?.includes(st.a)) return;
+  const k = `${H.durum.uid}|${st.day}`;
+  if (localStorage.getItem("gs.bil.yazildi") === k) return;
+  H.bilmeceKaydet({ mod: "gunluk", gun: st.day, tahminler: st.g }).then(() => localStorage.setItem("gs.bil.yazildi", k)).catch(() => {});
+});
 $("blq").addEventListener("input", () => { sel = 0; renderList(); });
 $("blq").addEventListener("keydown", (e) => {
   const m = matches();

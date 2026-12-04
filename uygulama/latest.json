@@ -1,11 +1,11 @@
 {
-  "version": "0.1.9",
-  "notes": "İngilizce dil desteği, seçimde takım analizi önceden çekilir, X Bağımlısı etiketi, mana ölçeklemeli eklenti/eşya açıklamaları düzeltildi",
-  "pub_date": "2026-12-04T15:17:24.351Z",
+  "version": "0.1.10",
+  "notes": "Discord ile giriş ve Profil sayfası (Şampiyon Bilmecesi istatistikleri), yeni jade renkler",
+  "pub_date": "2026-12-04T17:01:59.298Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcramV0c3RicmliYVA0OXVxNnNocGwxZnUvSWhQQkR5ako5RDdBMzlzL3NDV3piNnlXQy9mR2toemp4dEl5QTV0R0VpaVMvVDhWZjYyamlTZVA3ZERhMVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzk3NDI1CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS45X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuOQpQVmt5ZGYzQmZWNDQ1SFZVbVBqV21CckYyUzdZSklJV3dkL2FGa3hsN0lqWjBTMnRDVExYWkN1MTg2WG9QY0Q3bG1La2NzNFZUVldCMll2MlpkcTVDdz09Cg==",
-      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.9/GirgirSamata-Kurulum.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcralpiS2YzNEZYaXdad2ZaYmtBMGlyM3U2cTVZNnpkY3k5cmMwNTc2OUcrY05TbzE1UVFzVkVJSkRWMWYvUjF6dmFxaWh3Q3l1UnRUb3dpcU53djdtbFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDAzNzAxCWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjEwClAxRUVpMjBML2ZjRDZVbDJPMDkwTEVLWFEyTVoxSHBVQmQvVURLYWxmR0dWNUxMNFpadUp4ZXRPVW9CZ2dlMHRwTmRYc2tPRVV5dWo2azRNTm1jd0JRPT0K",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.10/GirgirSamata-Kurulum.exe"
     }
   }
 }

@@ -47,6 +47,18 @@
         WaitingForStats: "Maç bitti", PreEndOfGame: "Maç bitti", EndOfGame: "Maç bitti",
       },
       "p.mac": "Maç", "p.sahip": "Eklentilerim", "p.tier": "Tier Listesi", "p.mod": "Şamata", "etiket.bagimli": "{c} Bağımlısı",
+      // hesap
+      "ay.hesap": "Hesap", "hs.discord": "Discord ile giriş yap", "hs.bekleniyor": "Tarayıcıda bekleniyor…",
+      "hs.ad": "Kullanıcı adı", "hs.cikis": "Çıkış yap", "hs.degistir": "Değiştir", "hs.kaydet": "Kaydet", "hs.vazgec": "Vazgeç",
+      "hs.sil": "Hesabı sil", "hs.silSoru": "Hesabın ve istatistiklerin kalıcı olarak silinsin mi?",
+      "nav.profil": "Profil", "pf.baslik": "Profil", "pf.sonsuz": "Sonsuz Mod", "pf.tur": "Tamamlanan tur", "pf.ort": "Ortalama deneme",
+      "hs.h.cok": "Bugün için tur sınırına ulaşıldı", "hs.h.iptal": "Giriş iptal edildi",
+      "hs.h.discord": "Discord girişi tamamlanamadı, tekrar dene", "hs.h.zaman": "Giriş zaman aşımına uğradı, tekrar dene",
+      "hs.h.ad_alinmis": "Bu kullanıcı adı alınmış",
+      "hs.h.kisa": "Kullanıcı adı en az 3 karakter olmalı", "hs.h.uzun": "Kullanıcı adı en fazla 20 karakter olabilir",
+      "hs.h.karakter": "Kullanıcı adında yalnızca harf, rakam ve _ . - olabilir", "hs.h.yasak": "Bu kullanıcı adı kullanılamaz",
+      "hs.h.baglanti": "Bağlantı yok", "hs.h.giris_yok": "Oturumun kapandı, tekrar giriş yap", "hs.h.token": "Oturumun kapandı, tekrar giriş yap",
+      "hs.h.token_eski": "Oturumun kapandı, tekrar giriş yap", "hs.h.genel": "Bir şeyler ters gitti, tekrar dene",
     },
     en: {
       slogan: ["Endless Fun...", "DON'T END IT, LET'S PLAY", "whoever ends it is sus", "The Center of Fun", "ashe hopeless and sad", "we're a 5-stack bro, hop in voice", "by aunt ufuk"],
@@ -89,6 +101,18 @@
         WaitingForStats: "Game over", PreEndOfGame: "Game over", EndOfGame: "Game over",
       },
       "p.mac": "Match", "p.sahip": "My Augments", "p.tier": "Tier List", "p.mod": "Mayhem", "etiket.bagimli": "{c} Addict",
+      // account
+      "ay.hesap": "Account", "hs.discord": "Sign in with Discord", "hs.bekleniyor": "Waiting for the browser…",
+      "hs.ad": "Username", "hs.cikis": "Sign out", "hs.degistir": "Change", "hs.kaydet": "Save", "hs.vazgec": "Cancel",
+      "hs.sil": "Delete account", "hs.silSoru": "Permanently delete your account and stats?",
+      "nav.profil": "Profile", "pf.baslik": "Profile", "pf.sonsuz": "Endless Mode", "pf.tur": "Rounds completed", "pf.ort": "Average guesses",
+      "hs.h.cok": "Daily round limit reached", "hs.h.iptal": "Sign-in cancelled",
+      "hs.h.discord": "Discord sign-in didn't complete, try again", "hs.h.zaman": "Sign-in timed out, try again",
+      "hs.h.ad_alinmis": "This username is taken",
+      "hs.h.kisa": "Username must be at least 3 characters", "hs.h.uzun": "Username can be at most 20 characters",
+      "hs.h.karakter": "Usernames can only contain letters, digits and _ . -", "hs.h.yasak": "This username is not allowed",
+      "hs.h.baglanti": "No connection", "hs.h.giris_yok": "Your session ended, sign in again", "hs.h.token": "Your session ended, sign in again",
+      "hs.h.token_eski": "Your session ended, sign in again", "hs.h.genel": "Something went wrong, try again",
     },
   };
   const DILLER = ["tr", "en"];

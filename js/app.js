@@ -185,11 +185,11 @@
 
   // ---------------------------------------------------------------- tabs
   function moveInk() {
-    const on = document.querySelector(".tab.on"), ink = $("tabink");
+    const on = document.querySelector(".tab[data-tab].on"), ink = $("tabink");
     ink.style.left = on.offsetLeft + "px"; ink.style.width = on.offsetWidth + "px";
   }
   $("tabs").addEventListener("click", (e) => {
-    const b = e.target.closest(".tab"); if (!b || b.dataset.tab === S.tab) return;
+    const b = e.target.closest(".tab[data-tab]"); if (!b || b.dataset.tab === S.tab) return;
     setTab(b.dataset.tab);
   });
   function setTab(t) {
@@ -354,7 +354,7 @@
 
   // ---------------------------------------------------------------- pages
   function route() {
-    const page = { "#mini": "mini", "#bilmece": "bilmece", "#uygulama": "uygulama" }[location.hash] || "bulucu";
+    const page = { "#mini": "mini", "#bilmece": "bilmece", "#uygulama": "uygulama", "#profil": "profil" }[location.hash] || "bulucu";
     const navPage = page === "bilmece" ? "mini" : page;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.page === navPage));
     document.querySelectorAll(".page").forEach((p) => {
