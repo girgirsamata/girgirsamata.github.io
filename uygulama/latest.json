@@ -1,11 +1,11 @@
 {
-  "version": "0.1.15",
-  "notes": "Shift + Tab paneli en son bırakılan sekmeyle açılır; panelin gövdesi ve kartlar daha koyu; gizli oyuncu kartlarında Gizli Kullanıcı yazısı ortalandı",
-  "pub_date": "2026-12-04T21:49:52.574Z",
+  "version": "0.1.16",
+  "notes": "Maç analizi kapalıyken kartlar tam boy şampiyon görseliyle gösterilir; tier listesi yenilendi",
+  "pub_date": "2026-12-04T22:25:50.621Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcramNiVVlVM0dLVHNoVVlCYXQ3TkJlaW5QYkxDVndhS2M3VWo5eDVqUW40RGlDZlA1VHY0dWU3elZEMXkzaDY3SHNIZWJqc3BuRjVOWmFIblJmeFZRSEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDIwOTg3CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xNV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjE1CjZqZGVKbHNkWEo0bjJIWjBnUFByOFdIL05uT3k3aGRTOEs0WmVLS2V5RTR4NnJ3RmhvUHNXL1FxU1RJc21PRHN3YlBNdWo4cnVpUGFESTZseE0wZUJBPT0K",
-      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.15/GirgirSamata-Kurulum.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcraldJTWJLeFg4WEkyQjBlOThTbUd3YnFwM3Erd1REVlhPL0I4aHcydnVFcGVyaUc5TExzTjNIUnNGV0dUTmJPeTNieUwvTFRGcHlNUDJsK25OdzVoc2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDIzMTQ0CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xNl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjE2CmRuUE5TMzdrL3IwMnh2SVNOTTY4OWxRamhZWWN0dy9YWVVyZ3VYaHcvMHFKdkFoUHJUQWswT21JNHhaM3hjQXgxQ2xWYkN2NG01bnY1TGRBUW10WkJnPT0K",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.16/GirgirSamata-Kurulum.exe"
     }
   }
 }

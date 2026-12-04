@@ -278,6 +278,7 @@
     const box = $("tiers"); box.innerHTML = "";
     const TM = CT?.t || TIER?.t;
     if (!TM) return;
+    const SIRA = new Map(Object.keys(TM).map((k, i) => [k, i]));
     const q = G.kucuk(S.aq);
     const groups = new Map(TIERS.map((t) => [t, []]));
     for (const a of A) {
@@ -287,7 +288,7 @@
     let n = 0;
     for (const [t, list] of groups) {
       if (!list.length) continue;
-      list.sort((x, y) => (TM[y.id]?.s ?? 0) - (TM[x.id]?.s ?? 0) || G.sirala(x.n, y.n));
+      list.sort((x, y) => (SIRA.get(x.id) ?? 1e9) - (SIRA.get(y.id) ?? 1e9) || G.sirala(x.n, y.n));
       const row = document.createElement("div");
       row.className = "trow enter"; row.dataset.t = t; row.style.setProperty("--i", n++);
       row.innerHTML = `<div class="tlabel"><span>${t}</span></div><div class="tgrid"></div>`;
@@ -302,7 +303,6 @@
       }
       box.appendChild(row);
     }
-    $("tsrc").innerHTML = (TIER?.kaynak || []).map((k) => `<a href="${k.url}" target="_blank" rel="noopener">${k.ad}</a>`).join(" · ");
   }
   function openVerim(id) {
     hideTip();
