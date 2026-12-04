@@ -79,9 +79,9 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
   position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: 22px 26px; align-items: center;
   padding: 26px 28px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 14px 36px rgba(0,0,0,.38);
 }
-.hero, .aug, .item, .tier { clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+.hero, .aug, .item { clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
 .item { clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
-.hero::before, .aug::before, .tier::before {
+.hero::before, .aug::before {
   content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; z-index: 1;
   background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .7;
 }
@@ -233,29 +233,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 .gains .loss { color: #e0716b; }
 .bar i { display: block; height: 100%; width: calc(var(--pp) * 1%); background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 
-/* ---------- Tier list ---------- */
-.tiers { display: flex; flex-direction: column; gap: 8px; }
-.tier { position: relative; display: grid; grid-template-columns: 86px 1fr; background: var(--surface); border: 1px solid var(--line); min-height: 98px; }
-.tier-label {
-  display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 40px; line-height: 1;
-  color: var(--tc); background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 22%, transparent), transparent);
-  border-right: 1px solid color-mix(in srgb, var(--tc) 45%, transparent);
-  text-shadow: 0 0 18px color-mix(in srgb, var(--tc) 60%, transparent);
-}
-.tier[data-t="A"] { --tc: #f0c35a; }
-.tier[data-t="B"] { --tc: #4fd6a6; }
-.tier[data-t="C"] { --tc: #4fb4ff; }
-.tier[data-t="D"] { --tc: #b48cff; }
-.tier[data-t="F"] { --tc: #ff6b6b; }
-.tier-items { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 14px; align-content: flex-start; }
-.tier-empty { min-height: 1px; }
-.ta {
-  width: 66px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0; background: none; border: 0; cursor: pointer;
-}
-.ta .aicon { width: 58px; height: 58px; transition: transform var(--mid) var(--ease), box-shadow var(--mid); }
-.ta:hover .aicon { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.45); }
-.ta b { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); line-height: 1; }
-
 /* ---------- Mini games ---------- */
 .ptitle { margin: 6px 0 22px; font-family: var(--font-head); font-size: 34px; text-transform: uppercase; letter-spacing: .04em; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -332,8 +309,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
   .picker { flex-direction: column; align-items: stretch; }
   .search, .toolbar .search { width: 100%; }
   .tab { font-size: 15px; padding: 10px 10px; }
-  .tier { grid-template-columns: 56px 1fr; }
-  .tier-label { font-size: 30px; }
 }
 
 /* ================= Şampiyon Bilmecesi ================= */
