@@ -17,14 +17,17 @@
   const S = { champ: localStorage.getItem("gs.champ") || "Teemo", tab: "verim", cq: "", aq: "", rar: "all", sort: "eff", open: null };
 
   // ---------------------------------------------------------------- efficiency (data/verim.json)
-  let VERIM = {}, CV = null, TIER = null;
+  let VERIM = {}, CV = null, TIER = null, CT = null;
   const top8 = (aug) => VERIM[aug.id] || [];
   // the selected champion's list; the general one only while the champion's file is missing
   const best = (aug) => (CV ? CV.aug[aug.id] || [] : top8(aug));
   let cvToken = 0;
-  function loadChampVerim(id) {
+  function loadChampData(id) {
     const t = ++cvToken;
-    return load(`verim-sampiyon/${id}.json`).catch(() => null).then((d) => { if (t === cvToken) CV = d; });
+    return Promise.all([
+      load(`verim-sampiyon/${id}.json`).catch(() => null),
+      load(`tier-sampiyon/${id}.json`).catch(() => null),
+    ]).then(([v, tr]) => { if (t === cvToken) { CV = v; CT = tr; } });
   }
   const STAT_TR = {
     ad: ["Saldırı Gücü"], ap: ["Yetenek Gücü"], as: ["Saldırı Hızı", true], hp: ["Can"], armor: ["Zırh"], mr: ["Büyü Direnci"],
@@ -173,7 +176,7 @@
     S.champ = id; localStorage.setItem("gs.champ", id);
     $("strip").querySelectorAll(".ch").forEach((x) => x.classList.toggle("on", x === btn));
     renderHero(true);
-    loadChampVerim(id).then(() => { if (S.champ === id) renderAugs(); });
+    loadChampData(id).then(() => { if (S.champ === id) renderAugs(); });
   }
   $("cq").addEventListener("input", (e) => { S.cq = e.target.value; renderStrip(); });
   $("strip").addEventListener("wheel", (e) => {
@@ -291,20 +294,21 @@
     }, 480);
   }
 
-  // ---------------------------------------------------------------- tier list (data/tier.json: Tools/tier-verisi.mjs)
+  // ---------------------------------------------------------------- tier list (data/tier.json & data/tier-sampiyon/<id>.json: Tools/tier-verisi.mjs)
   function renderTier() {
     const box = $("tiers"); box.innerHTML = "";
-    if (!TIER) return;
+    const TM = CT?.t || TIER?.t;
+    if (!TM) return;
     const q = S.aq.toLocaleLowerCase("tr");
     const groups = new Map(TIERS.map((t) => [t, []]));
     for (const a of A) {
       if ((S.rar !== "all" && a.r !== S.rar) || (q && !a._q.includes(q))) continue;
-      (groups.get(TIER.t[a.id]?.t) || groups.get("?")).push(a);
+      (groups.get(TM[a.id]?.t) || groups.get("?")).push(a);
     }
     let n = 0;
     for (const [t, list] of groups) {
       if (!list.length) continue;
-      list.sort((x, y) => (TIER.t[y.id]?.s ?? 0) - (TIER.t[x.id]?.s ?? 0) || x.n.localeCompare(y.n, "tr"));
+      list.sort((x, y) => (TM[y.id]?.s ?? 0) - (TM[x.id]?.s ?? 0) || x.n.localeCompare(y.n, "tr"));
       const row = document.createElement("div");
       row.className = "trow enter"; row.dataset.t = t; row.style.setProperty("--i", n++);
       row.innerHTML = `<div class="tlabel"><span>${t}</span></div><div class="tgrid"></div>`;
@@ -319,7 +323,7 @@
       }
       box.appendChild(row);
     }
-    $("tsrc").innerHTML = TIER.kaynak.map((k) => `<a href="${k.url}" target="_blank" rel="noopener">${k.ad}</a>`).join(" · ");
+    $("tsrc").innerHTML = (TIER?.kaynak || []).map((k) => `<a href="${k.url}" target="_blank" rel="noopener">${k.ad}</a>`).join(" · ");
   }
   function openVerim(id) {
     hideTip();
@@ -371,7 +375,7 @@
     return Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json"), load("tier.json").catch(() => null)]).then(async ([a, i, c, m, v, t]) => {
       A = a; I = i; C = c; M = m; VERIM = v; TIER = t; AUG = new Map(); ITEM = new Map();
       if (!C.some((x) => x.id === S.champ)) S.champ = C[0].id;
-      await loadChampVerim(S.champ);
+      await loadChampData(S.champ);
       for (const x of A) { x._short = game(x.d).replace(/<br>/g, " "); x._q = (x.n + " " + plain(x.d)).toLocaleLowerCase("tr"); AUG.set(x.id, x); }
       for (const x of I) ITEM.set(x.id, x);
       renderHero(false); renderStrip(); renderChips(); renderAugs();
@@ -381,4 +385,13 @@
   start();
   // the desktop app fires this when its synced copy of the data has changed
   addEventListener("gs-veri", () => { veriVer++; start().catch(() => {}); });
+  // the desktop app fires this with the champion it sees in a Şamata game (the client's id, e.g. "MonkeyKing")
+  addEventListener("gs-sampiyon", (e) => {
+    const id = String(e.detail || "");
+    if (!C.length) { if (id) S.champ = id; return; } // data not loaded yet: start() picks it up
+    const c = C.find((x) => x.id.toLowerCase() === id.toLowerCase());
+    if (!c || c.id === S.champ) return;
+    pickChamp(c.id, null);
+    renderStrip();
+  });
 })();
