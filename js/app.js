@@ -39,6 +39,27 @@
   const pTxt = (p) => (p < 0 ? "−%" : "%") + String(Math.abs(p)).replace(".", ",");
   const valHTML = (x) => (x.u === "dmg" ? `${x.p < 0 ? "−" : ""}${num(x.p)}<small> Hasar</small>` : pTxt(x.p));
 
+  // ---------------------------------------------------------------- slogan under the logo: another one every 25–60 s
+  {
+    const POOL = ["Sonsuz Eğlence...", "BİTİRMEYİN EĞLENEK", "bitiren top", "Eğlencenin Merkezi", "ashe çaresiz mutsuz", "5 preyiz kankam ses gel", "by ufuk teyze"];
+    const el = document.querySelector(".brand small");
+    const STEP = 22, OUT = 340, IN = 560;
+    const letters = (s, cls) => [...s].map((c, i) => `<i class="${cls}" style="--d:${i * STEP}ms" aria-hidden="true">${c}</i>`).join("");
+    const later = () => setTimeout(swap, 25000 + Math.random() * 35000);
+    function swap() {
+      if (document.hidden) { document.addEventListener("visibilitychange", () => setTimeout(swap, 1500), { once: true }); return; }
+      const cur = el.textContent;
+      let s;
+      do s = POOL[Math.floor(Math.random() * POOL.length)]; while (s === cur);
+      el.innerHTML = letters(cur, "out");
+      setTimeout(() => {
+        el.innerHTML = letters(s, "in");
+        setTimeout(() => { el.textContent = s; later(); }, IN + s.length * STEP);
+      }, OUT + cur.length * STEP);
+    }
+    if (el) later();
+  }
+
   // ---------------------------------------------------------------- game text → HTML
   function game(s) {
     if (!s) return "";

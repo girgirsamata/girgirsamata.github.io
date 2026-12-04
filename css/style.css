@@ -53,7 +53,13 @@ img { display: block; }
   display: block; font-family: var(--font-head); font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: .02em;
   background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.brand small { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); font-style: italic; letter-spacing: .03em; }
+.brand small { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); font-style: italic; letter-spacing: .03em; white-space: nowrap; }
+.brand small i { display: inline-block; font-style: inherit; white-space: pre; animation-timing-function: var(--ease); animation-delay: var(--d); animation-fill-mode: both; }
+.brand small i.out { animation-name: slogan-out; animation-duration: 340ms; }
+.brand small i.in { animation-name: slogan-in; animation-duration: 560ms; }
+@keyframes slogan-out { to { opacity: 0; transform: translateY(-6px); filter: blur(3px); } }
+@keyframes slogan-in { from { opacity: 0; transform: translateY(7px); filter: blur(3px); color: var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .brand small i { animation-duration: 1ms !important; animation-delay: 0ms !important; } }
 .nav { display: flex; gap: 4px; }
 .nav a {
   position: relative; padding: 8px 14px; color: var(--muted); text-decoration: none;
