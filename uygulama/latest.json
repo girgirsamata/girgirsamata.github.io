@@ -1,11 +1,11 @@
 {
-  "version": "0.1.6",
-  "notes": "Shift + Tab paneli, seçim kartlarında tier ve eşyalar, oyun içi ayarlar.",
-  "pub_date": "2026-12-04T10:54:12.051Z",
+  "version": "0.1.8",
+  "notes": "Maç sekmesi: oyuncuların son 20 maçı artık Riot ID ile çekiliyor (rank, özet ve etiketler doluyor), rank amblemleri görünüyor, şampiyon görselleri yüze ortalandı.",
+  "pub_date": "2026-12-04T11:53:02.072Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcralc2L2ZwNEVQMXpOVmxudHVDOVdacDlBVEtMMzNWTzFXRjk4ZUdSNCtNcFNTMjdIYlQvMHJTckwrNU9qYTQ5UTdUREZhN3oyN01DZWlPUnFtTU1NdlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzgxNjM0CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS42X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuNgpIeGsxeHRObnNLbDgzdHZjRGdSbnR4SExSMFJubVk1bW02ZDNqakVYSzhiTWJkTFpmY3pJaEJlMWhFZkwwMXRNQUUybFAzb1hTeFBicTJjbE1sdW1DQT09Cg==",
-      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.6/GirgirSamata-Kurulum.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcrallkbGxUeDVPdm9LTzEreGRsNEdIV1JxS0FqN3JnREFudmh3b0UwTXB2bUZ5NTFRNDF2L0twemRIWi9ZZWIrNTNMVGVjRWZIeEl5cG1xRlZNQkd0ckFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzg1MTYzCWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS44X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuOAowbGFDZ0lXYzFOaDV1ekx0VGJpK3R6YzAvemJhVHlkMndjZmNtbzZDOGhCMlhIK3ZNSmVXNnRiQm4yZmN1UGQrMFNHaGhybnlVOS94RkpPWjlTTU5EQT09Cg==",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.8/GirgirSamata-Kurulum.exe"
     }
   }
 }
