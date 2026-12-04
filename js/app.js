@@ -32,12 +32,12 @@
     dmg_crit: ["Kritik Pasif Hasarı"], heal_sb: ["Büyülükılıç İyileştirmesi"],
   };
   const num = (v) => String(Math.round(Math.abs(v) * 10) / 10).replace(".", ",");
-  const gainHTML = (g) => Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
+  const gainHTML = (g, dmg) => Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
     const [label, pct] = STAT_TR[k] || [k];
+    if (dmg) return `<div class="gain">${label}</div>`;
     return `<div class="${v < 0 ? "loss" : "gain"}">${v < 0 ? "−" : "+"}${pct ? "%" : ""}${num(v)} ${label}</div>`;
   }).join("");
   const pTxt = (p) => (p < 0 ? "−%" : "%") + String(Math.abs(p)).replace(".", ",");
-  const valHTML = (x) => (x.u === "dmg" ? `${x.p < 0 ? "−" : ""}${num(x.p)}<small> Hasar</small>` : pTxt(x.p));
 
   // ---------------------------------------------------------------- slogan under the logo: another one every 25–60 s
   {
@@ -217,7 +217,7 @@
     el.appendChild(img(itemImg(x.id), it.n, "ico"));
     const dmg = x.u === "dmg";
     const w = Math.round(Math.max(0, Math.min(100, dmg ? (x.p / maxP) * 100 : x.p)) * 10) / 10;
-    el.insertAdjacentHTML("beforeend", `<span class="rank">#${i + 1}</span><div class="iname">${it.n}</div><div class="eff" style="--p:${w}"><span class="eff-num${dmg ? " dmg" : ""}">${valHTML(x)}</span></div><div class="bar eff" style="--p:${w}"><i></i></div><div class="gains">${gainHTML(x.g)}</div>`);
+    el.insertAdjacentHTML("beforeend", `<span class="rank">#${i + 1}</span><div class="iname">${it.n}</div>${dmg ? "" : `<div class="eff" style="--p:${w}"><span class="eff-num">${pTxt(x.p)}</span></div>`}<div class="bar eff" style="--p:${w}"><i></i></div><div class="gains">${gainHTML(x.g, dmg)}</div>`);
     return el;
   }
   function rowEl(title, list, c) {
@@ -262,7 +262,7 @@
         </button><div class="abody"><div><div class="ainner"></div></div></div>`;
       const peek = li.querySelector(".peek");
       t.slice(0, 3).forEach((x) => { const im = img(itemImg(x.id), ITEM.get(x.id).n, "ico"); im.dataset.tip = "item"; im.dataset.id = x.id; peek.appendChild(im); });
-      peek.insertAdjacentHTML("beforeend", `<b>${valHTML(t[0])}</b>`);
+      peek.insertAdjacentHTML("beforeend", `<b>${t[0].u === "dmg" ? "" : pTxt(t[0].p)}</b>`);
       li.querySelector(".ahead").onclick = () => toggle(li, a);
       frag.appendChild(li);
       if (S.open === a.id) { fillBody(li, a); requestAnimationFrame(() => li.classList.add("open")); }
