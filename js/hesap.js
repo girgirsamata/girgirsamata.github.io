@@ -1,9 +1,3 @@
-// GırgırŞamata · hesap. Site ve masaüstü uygulaması bu dosyayı ortak kullanır.
-// Giriş Discord ile; oturum jetonunu Worker üretir (/discord/*), Discord'dan yalnızca kimlik numarası alınır.
-//   Site: tarayıcı Discord'a gider, <site>#giris=<oturum>~<durum> adresine döner (hata: #giris=!<kod>~<durum>).
-//   Uygulama: varsayılan tarayıcı açılır, dönüşü uygulamanın 127.0.0.1 dinleyicisi alır (src-tauri/src/giris.rs).
-// durum her girişte burada üretilir ve dönüşte karşılaştırılır. localStorage "gs.hesap": { oturum, ad }.
-// Durum değişince "gs-hesap" olayı gider. Hatalar Error.message = kod, GSH.hataYazisi bunu dil dosyasındaki metne çevirir.
 (() => {
   const API = "https://girgirsamata-api.kiwibase-sso.workers.dev";
   const SAKLA = "gs.hesap", DURUM = "gs.giris.durum";
@@ -13,7 +7,6 @@
   const dil = () => window.GSD?.dil || "tr";
   const yayinla = () => dispatchEvent(new Event("gs-hesap"));
 
-  // o: { oturum, uid, bitis, ad }   ad: null = seçilmemiş, undefined = henüz bilinmiyor (Worker'a sorulacak)
   let o = null;
   function ac(oturum, ad) {
     const y = coz(oturum);
@@ -53,7 +46,6 @@
         body: govde ? JSON.stringify(govde) : undefined,
       });
     } catch (e) {
-      // sunucu oturumu tanımıyorsa (anahtar değişti, süre bitti) kapat
       if (/^(token|token_eski|giris_yok)$/.test(e.message)) kapat();
       throw e;
     }
@@ -66,14 +58,11 @@
   let bekliyor = false;
   const H = {
     get durum() { return o ? { giris: true, uid: o.uid, ad: o.ad, bekliyor } : { giris: false, bekliyor }; },
-    /** Site dönüşünde gelen hata kodu (iptal, discord); profil bir kez gösterir */
     sonHata: null,
     token,
 
-    /** Ad kuralı ve uygunluğu: { uygun, hata? } */
     adUygun: (ad) => istek(`${API}/hesap/ad?ad=${encodeURIComponent(ad)}`, { method: "GET" }),
 
-    /** Discord ile giriş. Sitede sayfa Discord'a gider (söz hiç bitmez); uygulamada tarayıcıdaki giriş bitince çözülür. */
     async giris() {
       const durum = yeniDurum();
       if (!T) {
@@ -90,37 +79,31 @@
       } finally { bekliyor = false; }
       try { await profil(); } catch {} finally { kaydet(); }
     },
-    /** Uygulamada tarayıcıyı beklemeyi bırakır */
     girisIptal() { T?.invoke("discord_iptal").catch(() => {}); },
 
     cikis() { kapat(); },
 
-    /** Ad seçer (ilk kez seçilince hesap açılır) ya da değiştirir */
     async adDegistir(ad) {
       const p = await api("POST", { ad });
       o.ad = p.ad; kaydet();
     },
 
-    /** Hesabı ve ona bağlı her şeyi siler */
     async sil() {
       await api("DELETE");
       kapat();
     },
 
-    /** Açılışta: oturum varsa adı tazeler */
     async tazele() {
       if (!o) return;
       try { await profil(); kaydet(); } catch {}
     },
 
-    /** Profil istatistikleri: { bilmece: { gunluk: { tur, ort }, sonsuz: { tur, ort } } } */
     async istatistik() {
       const r = await api("GET", null, "/istatistik");
       dispatchEvent(new CustomEvent("gs-istatistik", { detail: r }));
       return r;
     },
 
-    /** Biten Bilmece turu: { mod: "gunluk", gun, tahminler } ya da { mod: "sonsuz", hedef, tahminler }; giriş yoksa bir şey yapmaz */
     async bilmeceKaydet(tur) {
       if (!o) return null;
       const r = await api("POST", tur, "/bilmece");
@@ -137,7 +120,6 @@
   };
   window.GSH = H;
 
-  // sitede Discord dönüşü: adres #profil'e çevrilir, durum tutuyorsa oturum açılır
   const m = !T && /^#giris=([^~]*)~([A-Za-z0-9_-]+)$/.exec(location.hash);
   if (m) {
     const bekleyen = sessionStorage.getItem(DURUM);

@@ -1,9 +1,3 @@
-// GırgırŞamata · dil (Türkçe / English). Site ve masaüstü uygulaması bu dosyayı ortak kullanır.
-// Dil: uygulamada Rust'ın verdiği window.GS_DIL (ayarlar); sitede seçilen dil (localStorage "gs.dil"), seçilmediyse
-// tarayıcının dili Türkçeyse Türkçe, değilse İngilizce.
-// Sayfadaki sabit metinler data-yazi (metin), data-yazi-ph (placeholder), data-yazi-aria (aria-label) ile işaretlenir;
-// dil değişince "gs-dil" olayı gider, çizen kodlar yeniden çizer. Oyun metinleri (eklenti, eşya, şampiyon, bilmece)
-// data/ (Türkçe) ve data/en/ (English) altında; GSD.veri() doğru yolu verir.
 (() => {
   const SOZ = {
     tr: {
@@ -30,10 +24,9 @@
       "bil.sutun": ["Şampiyon", "Cinsiyet", "Pozisyon(lar)", "Tür", "Kaynak", "Menzil tipi", "Bölge(ler)", "Çıkış yılı"],
       "bil.buldu": "<b>{n}</b> kişi çoktan buldu!", "bil.tebrik": "Tebrikler!", "bil.deneme": "{n}. denemede buldun",
       "bil.sonraki": "Sonraki bilmece", "bil.yeni": "Yeni Bilmece",
-      // masaüstü uygulaması
       "ap.verim": "Verim", "ap.tier": "Tier", "ap.kucult": "Küçült", "ap.buyut": "Ekranı kapla", "ap.kapat": "Kapat",
       "ap.ayarlar": "Ayarlar",
-      "ay.genel": "Genel", "ay.dil": "Dil", "ay.oto": "Windows açıldığında başlat", "ay.oyunici": "Oyun İçi",
+      "ay.genel": "Genel", "ay.dil": "Dil", "ay.oto": "Windows açıldığında başlat", "ay.oyunici": "Oyun İçi", "ay.kisayol": "Kısayol",
       "ay.basili": "Basılı tut", "ay.ackapa": "Aç / kapa", "ay.opak": "Panel opaklığı", "ay.rozet": "Seçim kartlarında tier ve eşyalar",
       "ay.veri": "Veri", "ay.simdi": "Şimdi güncelle", "ay.uygulama": "Uygulama", "ay.denetle": "Denetle", "ay.kur": "Şimdi kur",
       vhal: { hazir: "Güncel", guncelleniyor: "Güncelleniyor…", "baglanti-yok": "Bağlantı yok", hata: "Güncellenemedi", "uygulama-eski": "Uygulama güncellenmeli", bos: "Veri yok" },
@@ -47,11 +40,10 @@
         WaitingForStats: "Maç bitti", PreEndOfGame: "Maç bitti", EndOfGame: "Maç bitti",
       },
       "p.mac": "Maç", "p.sahip": "Eklentilerim", "p.tier": "Tier Listesi", "p.mod": "Şamata", "etiket.bagimli": "{c} Bağımlısı",
-      // hesap
       "ay.hesap": "Hesap", "hs.discord": "Discord ile giriş yap", "hs.bekleniyor": "Tarayıcıda bekleniyor…",
       "hs.ad": "Kullanıcı adı", "hs.cikis": "Çıkış yap", "hs.degistir": "Değiştir", "hs.kaydet": "Kaydet", "hs.vazgec": "Vazgeç",
       "hs.sil": "Hesabı sil", "hs.silSoru": "Hesabın ve istatistiklerin kalıcı olarak silinsin mi?",
-      "nav.profil": "Profil", "pf.baslik": "Profil", "pf.sonsuz": "Sonsuz Mod", "pf.tur": "Tamamlanan tur", "pf.ort": "Ortalama deneme",
+      "ft.gizlilik": "Gizlilik Politikası", "nav.profil": "Profil", "pf.baslik": "Profil", "pf.sonsuz": "Sonsuz Mod", "pf.tur": "Tamamlanan tur", "pf.ort": "Ortalama deneme",
       "hs.h.cok": "Bugün için tur sınırına ulaşıldı", "hs.h.iptal": "Giriş iptal edildi",
       "hs.h.discord": "Discord girişi tamamlanamadı, tekrar dene", "hs.h.zaman": "Giriş zaman aşımına uğradı, tekrar dene",
       "hs.h.ad_alinmis": "Bu kullanıcı adı alınmış",
@@ -87,7 +79,7 @@
       "bil.sonraki": "Next riddle", "bil.yeni": "New Riddle",
       "ap.verim": "Efficiency", "ap.tier": "Tier", "ap.kucult": "Minimize", "ap.buyut": "Maximize", "ap.kapat": "Close",
       "ap.ayarlar": "Settings",
-      "ay.genel": "General", "ay.dil": "Language", "ay.oto": "Start with Windows", "ay.oyunici": "In Game",
+      "ay.genel": "General", "ay.dil": "Language", "ay.oto": "Start with Windows", "ay.oyunici": "In Game", "ay.kisayol": "Hotkey",
       "ay.basili": "Hold", "ay.ackapa": "Toggle", "ay.opak": "Panel opacity", "ay.rozet": "Tier and items on augment cards",
       "ay.veri": "Data", "ay.simdi": "Update now", "ay.uygulama": "App", "ay.denetle": "Check", "ay.kur": "Install now",
       vhal: { hazir: "Up to date", guncelleniyor: "Updating…", "baglanti-yok": "No connection", hata: "Update failed", "uygulama-eski": "App needs an update", bos: "No data" },
@@ -101,11 +93,10 @@
         WaitingForStats: "Game over", PreEndOfGame: "Game over", EndOfGame: "Game over",
       },
       "p.mac": "Match", "p.sahip": "My Augments", "p.tier": "Tier List", "p.mod": "Mayhem", "etiket.bagimli": "{c} Addict",
-      // account
       "ay.hesap": "Account", "hs.discord": "Sign in with Discord", "hs.bekleniyor": "Waiting for the browser…",
       "hs.ad": "Username", "hs.cikis": "Sign out", "hs.degistir": "Change", "hs.kaydet": "Save", "hs.vazgec": "Cancel",
       "hs.sil": "Delete account", "hs.silSoru": "Permanently delete your account and stats?",
-      "nav.profil": "Profile", "pf.baslik": "Profile", "pf.sonsuz": "Endless Mode", "pf.tur": "Rounds completed", "pf.ort": "Average guesses",
+      "ft.gizlilik": "Privacy Policy", "nav.profil": "Profile", "pf.baslik": "Profile", "pf.sonsuz": "Endless Mode", "pf.tur": "Rounds completed", "pf.ort": "Average guesses",
       "hs.h.cok": "Daily round limit reached", "hs.h.iptal": "Sign-in cancelled",
       "hs.h.discord": "Discord sign-in didn't complete, try again", "hs.h.zaman": "Sign-in timed out, try again",
       "hs.h.ad_alinmis": "This username is taken",
@@ -116,8 +107,7 @@
     },
   };
   const DILLER = ["tr", "en"];
-  let hedef = null; // geçişi süren dil
-  // dile göre ayrı tutulan veri dosyaları (gerisi ortak)
+  let hedef = null;
   const DILLI = new Set(["augments.json", "items.json", "champions.json", "bilmece.json"]);
 
   function ilk() {
@@ -128,7 +118,6 @@
 
   const G = {
     dil: ilk(),
-    /** metin; {ad} yerine v.ad */
     t(k, v) {
       let s = SOZ[G.dil][k] ?? SOZ.tr[k] ?? k;
       if (typeof s === "function") return s(v || {});
@@ -138,12 +127,9 @@
     yerel: () => (G.dil === "tr" ? "tr-TR" : "en-US"),
     kucuk: (s) => String(s ?? "").toLocaleLowerCase(G.dil),
     sirala: (a, b) => String(a).localeCompare(String(b), G.dil),
-    /** 12.5 → "12,5" (tr) / "12.5" (en) */
     ondalik: (n) => (G.dil === "tr" ? String(n).replace(".", ",") : String(n)),
-    /** yüzde işareti: "%12" (tr) / "12%" (en) */
     yuzde: (s) => (G.dil === "tr" ? `%${s}` : `${s}%`),
     veri: (f) => (G.dil !== "tr" && DILLI.has(f) ? `${G.dil}/${f}` : f),
-    /** sayfadaki işaretli metinler */
     uygula(kok = document) {
       document.documentElement.lang = G.dil;
       kok.querySelectorAll("[data-yazi]").forEach((el) => { el.textContent = G.t(el.dataset.yazi); });
@@ -152,7 +138,6 @@
       kok.querySelectorAll(".dil-sec").forEach(secCiz);
       document.documentElement.classList.remove("dil-bekle");
     },
-    /** dili değiştirir: içerik kısaca solar, metinler değişir, "gs-dil" olayı gider */
     ayarla(d, kaydet) {
       if (!DILLER.includes(d) || d === (hedef || G.dil)) return;
       hedef = d;
@@ -170,7 +155,6 @@
   };
   window.GSD = G;
 
-  // TR / EN düğmesi (sitenin üst çubuğu): kayan seçim çerçevesi
   function secCiz(el) {
     const on = el.querySelector(`button[data-d="${G.dil}"]`);
     el.querySelectorAll("button[data-d]").forEach((b) => { b.classList.toggle("on", b === on); b.setAttribute("aria-pressed", b === on); });
@@ -181,7 +165,6 @@
     if (!b) return;
     const el = b.closest(".dil-sec");
     G.ayarla(b.dataset.d, true);
-    // çerçeve hemen kayar, metinler solup değişir
     el.querySelectorAll("button[data-d]").forEach((x) => x.classList.toggle("on", x === b));
     el.style.setProperty("--x", b.offsetLeft + "px"); el.style.setProperty("--w", b.offsetWidth + "px");
   });

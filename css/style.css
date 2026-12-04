@@ -1,5 +1,3 @@
-/* GırgırŞamata · Hextech Arena, Altın & Lacivert */
-
 @font-face { font-family: "Beaufort"; src: url("../fonts/beaufortforlol-bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Beaufort"; src: url("../fonts/beaufortforlol-medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Spiegel"; src: url("../fonts/spiegel-regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
@@ -42,7 +40,6 @@ img { display: block; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .enter { animation: rise var(--slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms); }
 
-/* ---------- Top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 34px; padding: 12px 32px;
   background: var(--bar); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -71,7 +68,6 @@ img { display: block; }
 .nav a.on { color: var(--text); }
 .nav a.on::after { transform: scaleX(1); }
 
-/* ---------- Dil (TR / EN): seçili olanın altında kayan çerçeve ---------- */
 .dil-sec { position: relative; display: flex; flex: none; margin-left: auto; border: 1px solid var(--line); background: #081914; }
 .dil-sec button {
   position: relative; z-index: 1; padding: 6px 10px; border: 0; background: none; cursor: pointer; color: var(--muted);
@@ -84,7 +80,6 @@ img { display: block; }
   border: 1px solid var(--accent); background: var(--accent-soft); transition: transform var(--mid) var(--ease), width var(--mid) var(--ease);
 }
 .dil-sec:not(.hazir) i { transition: none; }
-/* İngilizce açılışta Türkçe metin görünmesin; dil değişirken içerik kısaca solar */
 html.dil-bekle body { opacity: 0; }
 main, .nav, .brand small, .govde, .ayarlar > :not(.ayar-bas), .pbody, .ptabs { transition: opacity 170ms ease; }
 html.dil-degis :is(main, .nav, .brand small, .govde, .ayarlar > :not(.ayar-bas), .pbody, .ptabs) { opacity: 0; }
@@ -92,7 +87,6 @@ html.dil-degis :is(main, .nav, .brand small, .govde, .ayarlar > :not(.ayar-bas),
 main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 .page { animation: rise var(--slow) var(--ease) both; }
 
-/* ---------- Champion hero ---------- */
 .hero {
   position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: 22px 26px; align-items: center;
   padding: 26px 28px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 14px 36px rgba(0,0,0,.38);
@@ -139,7 +133,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 .ch:hover { opacity: 1; transform: translateY(-2px); }
 .ch.on { opacity: 1; border-color: var(--accent); transform: translateY(-3px); }
 
-/* ---------- Tabs ---------- */
 .tabs { position: relative; display: flex; gap: 6px; margin: 34px 0 0; border-bottom: 1px solid var(--line); }
 .tab {
   padding: 12px 18px; background: none; border: 0; cursor: pointer; color: var(--muted);
@@ -150,7 +143,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 .tab.on { color: var(--text); }
 .tab-ink { position: absolute; bottom: -1px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent); transition: left var(--slow) var(--ease), width var(--slow) var(--ease); }
 
-/* ---------- Toolbar ---------- */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 16px; }
 .toolbar .search { margin-right: auto; width: 260px; }
 .chips { display: flex; gap: 6px; }
@@ -173,7 +165,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 .pane { display: none; }
 .pane.on { display: block; animation: rise var(--slow) var(--ease) both; }
 
-/* ---------- Augment list ---------- */
 .augs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .aug { position: relative; background: var(--surface); border: 1px solid var(--line); transition: border-color var(--mid); }
 .aug:hover, .aug.open { border-color: var(--line-strong); }
@@ -251,7 +242,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 .gains .loss { color: #e0716b; }
 .bar i { display: block; height: 100%; width: calc(var(--pp) * 1%); background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 
-/* ---------- Mini games ---------- */
 .ptitle { margin: 6px 0 22px; font-family: var(--font-head); font-size: 34px; text-transform: uppercase; letter-spacing: .04em; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .game-card { position: relative; padding: 22px; background: var(--surface); border: 1px solid var(--line); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
@@ -263,7 +253,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 
 .fallback { display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--soft); background: var(--accent-soft); }
 
-/* ================= LoL tooltip ================= */
 .ltt {
   position: fixed; left: 0; top: 0; z-index: 100; width: 400px; max-width: calc(100vw - 16px); pointer-events: none;
   background: #010d0af5; border: 1px solid #463714; box-shadow: 0 0 0 1px #000, 0 12px 32px rgba(0,0,0,.6);
@@ -282,7 +271,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 .ti { display: inline-block; height: 14px; width: auto; vertical-align: -2px; }
 .ltt .ti { display: inline-block; height: 14px; width: auto; vertical-align: -2px; margin-right: 1px; }
 
-/* game markup colors */
 .g-itemnamepassive, .g-itemnameactive { color: #f0e6d2; }
 .g-attention { color: #f0e6d2; }
 .g-passive, .g-active, .g-keywordmajor, .g-spellname, .g-recast { color: #f0e6d2; font-weight: 700; }
@@ -329,7 +317,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
   .tab { font-size: 15px; padding: 10px 10px; }
 }
 
-/* ================= Şampiyon Bilmecesi ================= */
 a.game-card { display: block; color: inherit; text-decoration: none; transition: transform var(--mid) var(--ease), border-color var(--mid); }
 a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .bl-art span { width: 44px; height: 44px; border: 0; }
@@ -380,12 +367,12 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .bl-tile.champ.ok, .bl-tile.champ.no { padding: 4px; border-color: rgba(0,0,0,.35); }
 .bl-tile.champ.ok { background: linear-gradient(180deg, #2fae62, #1d7f45); }
 .bl-tile.champ.no { background: linear-gradient(180deg, #c8423b, #93261f); }
-.bl-count {
+.bl-tile .bl-count {
   position: absolute; right: 3px; bottom: 3px; display: flex; align-items: center; gap: 3px; padding: 1px 5px 1px 4px;
   background: rgba(1,13,10,.86); border: 1px solid rgba(200,170,110,.55); font-size: 11.5px; font-weight: 700; color: var(--text);
   animation: rise var(--mid) var(--ease) both;
 }
-.bl-count svg { width: 13px; height: 13px; color: var(--accent); }
+.bl-tile .bl-count svg { width: 13px; height: 13px; color: var(--accent); }
 .bl-arrow { position: absolute; inset: 8px; display: grid; place-items: center; color: rgba(0,0,0,.28); }
 .bl-arrow svg { width: 100%; height: 100%; }
 .bl-tile.down .bl-arrow svg, .bl-legend i.down svg { transform: rotate(180deg); }
@@ -422,7 +409,6 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .bl-next, .bl-btn { margin-left: 0; text-align: left; }
 }
 
-/* ---------- Tier list ---------- */
 .aug { scroll-margin-top: 90px; }
 .tiers { display: flex; flex-direction: column; gap: 10px; }
 .trow { display: grid; grid-template-columns: 76px minmax(0,1fr); background: var(--surface); border: 1px solid var(--line); }
@@ -470,7 +456,6 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .brand { gap: 8px; }
   .brand b { font-size: 20px; }
   .brand small { display: none; }
-  /* üç başlık sığsın: dar ekranda yalnızca logo */
   .brand span { display: none; }
   .nav { margin-left: auto; gap: 0; }
   .nav a { padding: 8px 7px; font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
@@ -487,7 +472,6 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .nav a::after { left: 5px; right: 5px; }
 }
 
-/* ---------- Uygulama ---------- */
 .uy-hero { display: flex; align-items: center; gap: 28px; padding: 28px 30px; margin-bottom: 18px; background: linear-gradient(120deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); position: relative; overflow: hidden; }
 .uy-hero::after { content: ""; position: absolute; right: -80px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(10,200,185,.12), transparent); pointer-events: none; }
 .uy-logo { width: 104px; height: 104px; flex: none; display: grid; place-items: center; border: 1px solid var(--accent); background: radial-gradient(circle at 50% 35%, rgba(200,170,110,.18), transparent 70%), var(--surface-2); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
@@ -503,31 +487,27 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .uy-kart h3 { font-size: 20px; }
 .uy-art { position: relative; height: 112px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
 .uy-art [data-t="S"] { --tc: #f0b232; } .uy-art [data-t="A"] { --tc: #9fd356; } .uy-art [data-t="B"] { --tc: #4fc3d9; } .uy-art [data-t="C"] { --tc: #8f9fe0; }
-/* panel: başlık çubuğu, tier satırları, tuşlar */
 .art-panel { padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; }
 .art-panel .ph { height: 12px; width: 46%; background: linear-gradient(90deg, rgba(200,170,110,.5), transparent); }
 .art-panel .pr { height: 12px; background: linear-gradient(90deg, var(--tc) 0 12px, color-mix(in srgb, var(--tc) 22%, transparent) 12px, transparent 85%); }
 .art-panel .pr:nth-of-type(3) { width: 82%; } .art-panel .pr:nth-of-type(4) { width: 64%; } .art-panel .pr:nth-of-type(5) { width: 44%; }
 .art-panel b { position: absolute; bottom: 10px; padding: 4px 9px; font: 700 11px var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); background: var(--surface); border: 1px solid var(--accent); box-shadow: 0 2px 0 rgba(200,170,110,.35); }
 .art-panel b:nth-of-type(1) { right: 64px; } .art-panel b:nth-of-type(2) { right: 14px; }
-/* kartlar: üstte tier altıgeni, altta eşya şeridi */
 .art-kart { display: flex; justify-content: center; align-items: center; gap: 14px; }
 .art-kart i { position: relative; width: 58px; height: 80px; margin-top: 8px; border: 2px solid #c8b48a; border-radius: 4px; background: linear-gradient(180deg, #0e1e19, #081410); }
 .art-kart i::before { content: attr(data-t); position: absolute; left: 50%; top: -12px; width: 26px; height: 22px; transform: translateX(-50%); display: grid; place-items: center; font: 700 13px/1 var(--font-head); color: var(--tc); background: #081914; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
 .art-kart i::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 44px; height: 9px; transform: translateX(-50%); background: repeating-linear-gradient(90deg, #e3cf9d 0 5px, #6b5a35 5px 7px); border: 1px solid rgba(200,170,110,.7); }
 .art-kart i.en::before { box-shadow: none; filter: drop-shadow(0 0 6px var(--tc)); }
 .art-kart i.en { border-color: #f0e6d2; }
-/* güncel: dönen oklar */
 .art-oto { display: grid; place-items: center; color: var(--accent-2); }
 .art-oto svg { width: 54px; height: 54px; animation: uyDon 6s linear infinite; }
-@keyframes uyDon { to { transform: rotate(360deg); } }
+@keyframes uyDon { to { transform: rotate(-360deg); } }
 @media (max-width: 640px) {
   .uy-hero { flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; }
   .uy-logo { width: 84px; height: 84px; } .uy-logo img { width: 52px; height: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { .art-oto svg { animation: none; } }
 
-/* ---------- Profil (site ve uygulama ortak) ---------- */
 .pf-ac {
   position: relative; display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0;
   border: 1px solid var(--line); background: #081914; color: var(--muted); cursor: pointer; text-decoration: none;
@@ -615,7 +595,6 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .pf-kart { padding: 18px; }
   .pf-adim { font-size: 22px; }
 }
-/* dar ekranda üst çubuk iki satır: logo, dil ve profil üstte; menü altta */
 @media (max-width: 520px) {
   .topbar { flex-wrap: wrap; row-gap: 8px; }
   .brand span { display: block; }
@@ -623,3 +602,26 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .dil-sec + .pf-ac { margin-left: -2px; }
   .nav { order: 3; flex: 1 0 100%; margin-left: 0; justify-content: space-around; }
 }
+
+main:has(+ .altbilgi) { padding-bottom: 56px; }
+.altbilgi { width: calc(100% - 64px); max-width: 1116px; margin: 0 auto; padding: 22px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.altbilgi nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 10px; }
+.altbilgi a { color: var(--soft); text-decoration: none; transition: color var(--fast); }
+.altbilgi a:hover { color: var(--accent); }
+.altbilgi p { margin: 0; max-width: 860px; }
+@media (max-width: 640px) { .altbilgi { width: calc(100% - 32px); padding: 18px 0 28px; } }
+
+html[lang="tr"] .yasal-en, html[lang="en"] .yasal-tr { display: none; }
+.yasal { max-width: 820px; margin: 0 auto; animation: rise var(--slow) var(--ease) both; }
+.yasal .ptitle { margin: 4px 0 6px; }
+.yasal-tarih { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+.yasal h2 { margin: 30px 0 10px; font: 700 16px var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.yasal p, .yasal li { color: #cfc8b8; font-size: 15.5px; line-height: 1.7; }
+.yasal p { margin: 0 0 12px; }
+.yasal ul { margin: 0 0 12px; padding-left: 20px; }
+.yasal ul ul { margin: 6px 0 0; }
+.yasal li { margin: 5px 0; }
+.yasal li::marker { color: var(--accent); }
+.yasal b { color: var(--text); font-weight: 600; }
+.yasal a { color: var(--accent); }
+@media (max-width: 640px) { .yasal p, .yasal li { font-size: 15px; } }

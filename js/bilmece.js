@@ -1,13 +1,8 @@
-// Şampiyon Bilmecesi: guess the hidden champion; every guess shows which attributes match.
-// Data: data/bilmece.json (Tools/bilmece-verisi.mjs). Daily answer: js/gunluk.js (shared with the counter Worker).
-// Günün Bilmecesi counts come from the Worker in Worker/src/index.js.
-
 import { today, msToNextDay, dailyAnswer } from "./gunluk.js";
 
 const API = "https://girgirsamata-api.kiwibase-sso.workers.dev";
 const $ = (id) => document.getElementById(id);
 const D = window.GSD;
-// column keys; their names come from the language (js/dil.js "bil.sutun"), values from data/ or data/en/bilmece.json
 const COLS = [[0], [1, "g"], [2, "pos"], [3, "sp"], [4, "res"], [5, "rng"], [6, "reg"], [7, "y"]];
 const FLIP_MS = 260;
 const PEOPLE = `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6v.5h-13z"/><circle cx="17" cy="9" r="2.8" opacity=".75"/><path d="M15.2 13.7c3.6-.4 6.3 1.8 6.3 5.3v1h-4.4c0-2.6-.7-4.7-1.9-6.3z" opacity=".75"/></svg>`;
@@ -21,7 +16,6 @@ const champImg = (id) => `https://ddragon.leagueoflegends.com/cdn/${DD}/img/cham
 const splash = (id) => `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${id}_0.jpg`;
 const norm = (s) => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ığüşöç]/g, "");
 
-// ---------------------------------------------------------------- game state
 function load() {
   if (S.mode === "gunluk") {
     const d = today();
@@ -38,7 +32,6 @@ let G = null;
 const save = () => localStorage.setItem(S.mode === "gunluk" ? "gs.bil.gunluk" : "gs.bil.sonsuz", JSON.stringify(G));
 const won = () => G.g.includes(G.a);
 
-// ---------------------------------------------------------------- compare
 function cmpSet(a, b) {
   const B = new Set(b);
   if (a.length === b.length && a.every((x) => B.has(x))) return "ok";
@@ -51,7 +44,6 @@ function cell(guess, ans, key) {
   return { cls: v === w ? "ok" : "no", txt: v };
 }
 
-// ---------------------------------------------------------------- render
 function badge(id) {
   if (S.mode !== "gunluk" || S.counts[id] == null) return "";
   return `<span class="bl-count">${PEOPLE}${S.counts[id].toLocaleString(D.yerel())}</span>`;
@@ -108,7 +100,6 @@ function renderWin(animate) {
   else $("blnew").onclick = () => { localStorage.removeItem("gs.bil.sonsuz"); start(); setTimeout(() => $("blq").focus(), 50); };
 }
 
-// ---------------------------------------------------------------- input + suggestions
 let sel = 0;
 function matches() {
   const q = norm($("blq").value);
@@ -134,8 +125,6 @@ function submit(id) {
   if (S.mode === "gunluk") send(id);
 }
 
-// ---------------------------------------------------------------- profil: biten tur girişli hesaba yazılır
-// Günlük tur girişsiz bitirildiyse, aynı gün giriş yapılınca da yazılır (sunucu hesap başına günde bir tur sayar).
 function kaydet() {
   const H = window.GSH;
   if (!H?.durum.giris) return;
@@ -164,7 +153,6 @@ $("bllist").addEventListener("pointerdown", (e) => { const li = e.target.closest
 $("blq").addEventListener("blur", () => setTimeout(() => ($("bllist").hidden = true), 120));
 $("blq").addEventListener("focus", renderList);
 
-// ---------------------------------------------------------------- counters (Günün Bilmecesi)
 function setBadge(id) {
   const t = document.querySelector(`.bl-row[data-id="${id}"] .champ`);
   if (!t) return;
@@ -180,7 +168,7 @@ async function fetchStats() {
     if (S.mode !== "gunluk" || G.day !== day) return;
     S.counts = j.counts || {}; S.solved = j.solved;
     G.g.forEach(setBadge); renderInfo();
-  } catch { /* counters are extra; the game works without them */ }
+  } catch {}
 }
 async function send(id) {
   const day = G.day;
@@ -191,10 +179,9 @@ async function send(id) {
     if (S.mode !== "gunluk" || G.day !== day) return;
     S.counts[id] = j.count; S.solved = j.solved;
     setTimeout(() => setBadge(id), 200); renderInfo();
-  } catch { /* offline: no counter */ }
+  } catch {}
 }
 
-// ---------------------------------------------------------------- mode + start
 function renderMode() {
   document.querySelectorAll("#blmode button").forEach((b) => b.classList.toggle("on", b.dataset.m === S.mode));
 }
@@ -212,7 +199,6 @@ function start() {
   if (S.mode === "gunluk") fetchStats();
 }
 
-// the champion list in the page's language (names and column values); answers and guesses are kept by champion id
 async function veriYukle() {
   const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
   const [list, meta] = await Promise.all([fetch(`data/${D.veri("bilmece.json")}?${stamp}`).then((r) => r.json()), fetch(`data/meta.json?${stamp}`).then((r) => r.json())]);

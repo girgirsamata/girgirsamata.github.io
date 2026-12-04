@@ -1,6 +1,3 @@
-// GırgırŞamata · profil. Site ve masaüstü uygulaması bu dosyayı ortak kullanır.
-// #profil kutusuna hesabı (Discord ile giriş, kullanıcı adı, çıkış, silme) ve mini oyun istatistiklerini çizer. Sayfa "#profil" adresiyle açılır (site: üst çubuktaki düğme, uygulama: sol rayın altındaki düğme); .pf-ac
-// sınıflı düğmeler açıkken "on", girişliyken "giris" alır. Giriş işleri js/hesap.js'te (window.GSH).
 (() => {
   const D = window.GSD, H = window.GSH;
   const kok = document.getElementById("profil");
@@ -59,8 +56,7 @@
   const adForm = $("pfAdForm"), yeniAd = $("pfYeniAd"), silOnay = $("pfSilOnay");
   const acik = () => location.hash === "#profil";
 
-  // ---------------------------------------------------------------- ileti (dil değişince yeniden yazılır)
-  let ileti = null; // { t: "hata"|"tamam", k?: dil anahtarı, e?: hata }
+  let ileti = null;
   function mesaj(m) {
     ileti = m;
     if (!m) { msj.classList.remove("ac"); return; }
@@ -68,7 +64,6 @@
     msj.textContent = m.e ? H.hataYazisi(m.e) : D.t(m.k);
     msj.classList.add("ac");
   }
-  // iş sürerken düğmeler kilitli
   async function is(f) {
     if (kart.classList.contains("mesgul")) return;
     kart.classList.add("mesgul");
@@ -76,10 +71,8 @@
     try { await f(); } catch (e) { if (e?.message !== "vazgec") mesaj({ t: "hata", e }); } finally { kart.classList.remove("mesgul"); }
   }
 
-  // ---------------------------------------------------------------- giriş
   dc.addEventListener("click", () => is(() => H.giris()));
   $("pfBekleVazgec").addEventListener("click", () => H.girisIptal());
-  // kullanıcı adı yazılırken uygunluğu çerçeve renginden görünür
   let z = 0, sira = 0;
   yeniAd.addEventListener("input", () => {
     clearTimeout(z);
@@ -90,7 +83,6 @@
     z = setTimeout(() => H.adUygun(v).then((r) => { if (n === sira) yeniAd.dataset.ok = r.uygun ? "1" : "0"; }).catch(() => {}), 350);
   });
 
-  // ---------------------------------------------------------------- hesap işleri
   function satir(el, ac) {
     el.classList.toggle("ac", ac);
     kart.classList.toggle("ad-ac", adForm.classList.contains("ac"));
@@ -112,7 +104,6 @@
   $("pfSilVazgec").addEventListener("click", () => { satir(silOnay, false); mesaj(null); });
   $("pfSilEvet").addEventListener("click", () => is(async () => { await H.sil(); satir(silOnay, false); }));
 
-  // ---------------------------------------------------------------- istatistikler
   let ist = null;
   function istCiz(parla) {
     const b = ist?.bilmece;
@@ -130,7 +121,6 @@
   addEventListener("gs-istatistik", (e) => { ist = e.detail; istCiz(true); });
   const istGetir = () => { if (H.durum.giris && acik()) H.istatistik().catch(() => {}); };
 
-  // ---------------------------------------------------------------- çizim
   let adOto = false, sonUid = null;
   function ciz() {
     const d = H.durum;
@@ -144,7 +134,6 @@
     if (H.sonHata) { mesaj({ t: "hata", e: H.sonHata }); H.sonHata = null; }
     if (!d.giris) { ist = null; istCiz(false); sonUid = null; return; }
     $("pfAdim").textContent = d.ad || "";
-    // ilk girişte ad seçilene kadar ad satırı açık kalır
     if (d.ad === null && !adForm.classList.contains("ac")) { yeniAd.value = ""; satir(adForm, true); adOto = true; }
     else if (d.ad && adOto) { satir(adForm, false); adOto = false; }
     $("pfAdVazgec").hidden = d.ad === null;

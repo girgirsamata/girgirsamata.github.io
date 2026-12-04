@@ -1,16 +1,9 @@
-// GırgırŞamata: champion → augment → best items.
-// Data comes from data/*.json (Tools/veri-guncelle.mjs). Efficiency comes from data/verim.json and, for the selected
-// champion, data/verim-sampiyon/<id>.json (Tools/verim-hesapla.mjs): only augments whose effect depends on item stats are
-// listed, ranked by what they give the selected champion through the items that suit it.
-// Texts: js/dil.js (window.GSD, Türkçe / English); game texts of the chosen language come from data/ or data/en/.
-
 (() => {
   const $ = (id) => document.getElementById(id);
   const G = window.GSD;
   const RAR = new Proxy({}, { get: (_, k) => G.t("nadir")[k] });
   const RAR_ORDER = { prism: 0, gold: 1, silver: 2 };
   const TIERS = ["S+", "S", "A", "B", "C", "D", "?", "???"];
-  // the desktop app reads data and images from its own synced copy (window.GS_KAYNAK); the site uses relative paths
   const KAYNAK = window.GS_KAYNAK || "";
   let veriVer = 0;
   const vq = () => (KAYNAK && veriVer ? `?v=${veriVer}` : "");
@@ -18,10 +11,8 @@
   let A = [], I = [], C = [], M = {}, ITEM = new Map(), AUG = new Map();
   const S = { champ: localStorage.getItem("gs.champ") || "Teemo", tab: "verim", cq: "", aq: "", rar: "all", sort: "eff", open: null };
 
-  // ---------------------------------------------------------------- efficiency (data/verim.json)
   let VERIM = {}, CV = null, TIER = null, CT = null;
   const top8 = (aug) => VERIM[aug.id] || [];
-  // the selected champion's list; the general one only while the champion's file is missing
   const best = (aug) => (CV ? CV.aug[aug.id] || [] : top8(aug));
   let cvToken = 0;
   function loadChampData(id) {
@@ -31,7 +22,6 @@
       load(`tier-sampiyon/${id}.json`).catch(() => null),
     ]).then(([v, tr]) => { if (t === cvToken) { CV = v; CT = tr; } });
   }
-  // stats shown as a percentage; names come from the language (GSD "stat")
   const STAT_PCT = new Set(["as", "crit", "hsp", "msp", "critdmg", "arpen", "mpenp", "ls", "omni", "onhit"]);
   const num = (v) => G.ondalik(Math.round(Math.abs(v) * 10) / 10);
   const gainHTML = (g, dmg) => Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
@@ -42,7 +32,6 @@
   const pTxt = (p) => (p < 0 ? "−" : p > 0 ? "+" : "") + G.yuzde(G.ondalik(Math.abs(p)));
   const pHTML = (p) => `${pTxt(p)}${M.icons?.goldcoins ? `<img class="gold-ico" src="${KAYNAK}img/ti/${M.icons.goldcoins}${vq()}" alt="">` : ""}`;
 
-  // ---------------------------------------------------------------- slogan under the logo: another one every 25–60 s
   {
     const POOL = () => G.t("slogan");
     const el = document.querySelector(".brand small");
@@ -67,7 +56,6 @@
     }
   }
 
-  // ---------------------------------------------------------------- game text → HTML
   function game(s) {
     if (!s) return "";
     return String(s)
@@ -83,7 +71,6 @@
   }
   const plain = (s) => String(s || "").replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/%i:[^%]+%/g, "").replace(/\s+/g, " ").trim();
 
-  // ---------------------------------------------------------------- images
   const DD = () => `https://ddragon.leagueoflegends.com/cdn/${M.dd}/img`;
   const champImg = (id) => `${DD()}/champion/${id}.png`;
   const itemImg = (id) => `${DD()}/item/${id}.png`;
@@ -96,7 +83,6 @@
   const augIcon = (a, cls) => `<span class="aicon ${cls || ""}" data-r="${a.r}">${a.i ? `<img src="${KAYNAK}img/augments/${a.i}${vq()}" alt="" draggable="false" loading="lazy">` : ""}</span>`;
   const champ = () => C.find((c) => c.id === S.champ) || C[0];
 
-  // ---------------------------------------------------------------- tooltip (LoL style)
   const tip = $("tip");
   let tipFor = null;
   function itemTipHTML(it) {
@@ -140,7 +126,6 @@
   });
   document.addEventListener("scroll", hideTip, { passive: true, capture: true });
 
-  // ---------------------------------------------------------------- champion
   function renderHero(animate) {
     const c = champ();
     const p = $("portrait"); p.innerHTML = ""; p.appendChild(img(champImg(c.id), c.n));
@@ -183,7 +168,6 @@
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && st.scrollWidth > st.clientWidth) { e.preventDefault(); st.scrollLeft += e.deltaY; }
   }, { passive: false });
 
-  // ---------------------------------------------------------------- tabs
   function moveInk() {
     const on = document.querySelector(".tab[data-tab].on"), ink = $("tabink");
     ink.style.left = on.offsetLeft + "px"; ink.style.width = on.offsetWidth + "px";
@@ -202,7 +186,6 @@
   }
   addEventListener("resize", moveInk);
 
-  // ---------------------------------------------------------------- filters
   function renderChips() {
     const opts = ["all", "silver", "gold", "prism"].map((k) => [k, G.t("nadir")[k]]);
     $("chips").innerHTML = opts.map(([k, n]) => `<button class="chip ${S.rar === k ? "on" : ""}" data-r="${k}">${k !== "all" ? `<span class="dot" style="background:var(--r-${k})"></span>` : ""}${n}</button>`).join("");
@@ -216,7 +199,6 @@
     return A.filter((a) => best(a).length && (S.rar === "all" || a.r === S.rar) && (!q || a._q.includes(q)));
   }
 
-  // ---------------------------------------------------------------- augment list
   const CHEV = `<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
   const ARROW = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d < 0 ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}"/></svg>`;
 
@@ -285,7 +267,6 @@
     if (was) { S.open = null; return; }
     S.open = a.id; fillBody(li, a);
     void li.offsetWidth; li.classList.add("open");
-    // the page scrolls on the site; in the desktop app the list has its own scroll area ([data-kaydir])
     setTimeout(() => {
       const sc = li.closest("[data-kaydir]"), box = sc ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
       const r = li.getBoundingClientRect(), gap = sc ? 16 : 90;
@@ -293,7 +274,6 @@
     }, 480);
   }
 
-  // ---------------------------------------------------------------- tier list (data/tier.json & data/tier-sampiyon/<id>.json: Tools/tier-verisi.mjs)
   function renderTier() {
     const box = $("tiers"); box.innerHTML = "";
     const TM = CT?.t || TIER?.t;
@@ -330,7 +310,6 @@
     requestAnimationFrame(() => { const li = $("augs").querySelector(`.aug[data-id="${id}"]`); if (li) li.scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
 
-  // ---------------------------------------------------------------- item rows: swipe, drag, arrows
   function wireTrack(tr, arrows) {
     const cardW = () => { const c = tr.querySelector(".item"); return c ? c.offsetWidth + 12 : 200; };
     const upd = () => { arrows[0].disabled = tr.scrollLeft < 4; arrows[1].disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; };
@@ -352,7 +331,6 @@
     });
   }
 
-  // ---------------------------------------------------------------- pages
   function route() {
     const page = { "#mini": "mini", "#bilmece": "bilmece", "#uygulama": "uygulama", "#profil": "profil" }[location.hash] || "bulucu";
     const navPage = page === "bilmece" ? "mini" : page;
@@ -367,7 +345,6 @@
   }
   addEventListener("hashchange", route);
 
-  // ---------------------------------------------------------------- app page: the latest release's version (uygulama/latest.json)
   let surumAlindi = false, surum = "";
   const surumYaz = () => { if (surum) $("uysurum").textContent = G.t("uy.surum", { v: surum }); };
   function uygulamaSurumu() {
@@ -379,7 +356,6 @@
   }
   addEventListener("gs-dil", surumYaz);
 
-  // ---------------------------------------------------------------- start
   const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
   const load = (f) => fetch(`${KAYNAK}data/${G.veri(f)}?${stamp}`).then((r) => r.json());
   let started = false;
@@ -395,14 +371,11 @@
     });
   }
   start();
-  // the desktop app fires this when its synced copy of the data has changed
   addEventListener("gs-veri", () => { veriVer++; start().catch(() => {}); });
-  // language changed (js/dil.js): the game texts of that language are loaded and everything is drawn again
   addEventListener("gs-dil", () => { start().catch(() => {}); });
-  // the desktop app fires this with the champion it sees in a Şamata game (the client's id, e.g. "MonkeyKing")
   addEventListener("gs-sampiyon", (e) => {
     const id = String(e.detail || "");
-    if (!C.length) { if (id) S.champ = id; return; } // data not loaded yet: start() picks it up
+    if (!C.length) { if (id) S.champ = id; return; }
     const c = C.find((x) => x.id.toLowerCase() === id.toLowerCase());
     if (!c || c.id === S.champ) return;
     pickChamp(c.id, null);

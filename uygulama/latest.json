@@ -1,11 +1,11 @@
 {
-  "version": "0.1.10",
-  "notes": "Discord ile giriş ve Profil sayfası (Şampiyon Bilmecesi istatistikleri), yeni jade renkler",
-  "pub_date": "2026-12-04T17:01:59.298Z",
+  "version": "0.1.11",
+  "notes": "Shift+Tab paneli için kısayol tuşu seçilebilir (Shift, Ctrl, Caps Lock) · eklenti açıklamalarındaki oyun içi sayaç satırları kaldırıldı · gizlilik politikası ve Riot feragatnamesi eklendi · Profil düğmesi hizalandı",
+  "pub_date": "2026-12-04T17:31:58.556Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcralpiS2YzNEZYaXdad2ZaYmtBMGlyM3U2cTVZNnpkY3k5cmMwNTc2OUcrY05TbzE1UVFzVkVJSkRWMWYvUjF6dmFxaWh3Q3l1UnRUb3dpcU53djdtbFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDAzNzAxCWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjEwClAxRUVpMjBML2ZjRDZVbDJPMDkwTEVLWFEyTVoxSHBVQmQvVURLYWxmR0dWNUxMNFpadUp4ZXRPVW9CZ2dlMHRwTmRYc2tPRVV5dWo2azRNTm1jd0JRPT0K",
-      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.10/GirgirSamata-Kurulum.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcralhkd2Nkdk5TTm5JeHNmK0hSSFV3WXhUVlV4WWZ6Q3BzbWN4NjhaTGVBWll4UGtaYUxDSXBLazlLSEQ5aysyMi9BbTlTUTlGVEtQUVZwRjRVaWxEREFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDA1NDk5CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjExCkFaekRWc1RWZ1dUNFowQURUTU14bUtYZnl1WUI5RllrcG95Wklnd0pkZGxmTzFHTkRKcllIb0p3Q1RqSU9JV1dVK3dmc1lnck1NYThvZXlORWNCZUJ3PT0K",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.11/GirgirSamata-Kurulum.exe"
     }
   }
 }
