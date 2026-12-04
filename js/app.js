@@ -355,7 +355,7 @@
 
   // ---------------------------------------------------------------- pages
   function route() {
-    const page = { "#mini": "mini", "#bilmece": "bilmece" }[location.hash] || "bulucu";
+    const page = { "#mini": "mini", "#bilmece": "bilmece", "#uygulama": "uygulama" }[location.hash] || "bulucu";
     const navPage = page === "bilmece" ? "mini" : page;
     document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.page === navPage));
     document.querySelectorAll(".page").forEach((p) => {
@@ -364,8 +364,19 @@
       else if (!on) p.hidden = true;
     });
     if (page === "bulucu") moveInk();
+    if (page === "uygulama") uygulamaSurumu();
   }
   addEventListener("hashchange", route);
+
+  // ---------------------------------------------------------------- app page: the latest release's version (uygulama/latest.json)
+  let surumAlindi = false;
+  function uygulamaSurumu() {
+    if (surumAlindi) return;
+    surumAlindi = true;
+    fetch(`uygulama/latest.json?${stamp}`).then((r) => r.json()).then((j) => {
+      if (j?.version) $("uysurum").textContent = `Sürüm ${j.version} · Windows 10 / 11`;
+    }).catch(() => { surumAlindi = false; });
+  }
 
   // ---------------------------------------------------------------- start
   const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
