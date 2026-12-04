@@ -1,11 +1,11 @@
 {
-  "version": "0.1.16",
-  "notes": "Maç analizi kapalıyken kartlar tam boy şampiyon görseliyle gösterilir; tier listesi yenilendi",
-  "pub_date": "2026-12-04T22:25:50.621Z",
+  "version": "0.1.17",
+  "notes": "Maç sekmesinde oyuncu adları yeniden görünüyor",
+  "pub_date": "2026-12-04T22:55:03.991Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcraldJTWJLeFg4WEkyQjBlOThTbUd3YnFwM3Erd1REVlhPL0I4aHcydnVFcGVyaUc5TExzTjNIUnNGV0dUTmJPeTNieUwvTFRGcHlNUDJsK25OdzVoc2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDIzMTQ0CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xNl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjE2CmRuUE5TMzdrL3IwMnh2SVNOTTY4OWxRamhZWWN0dy9YWVVyZ3VYaHcvMHFKdkFoUHJUQWswT21JNHhaM3hjQXgxQ2xWYkN2NG01bnY1TGRBUW10WkJnPT0K",
-      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.16/GirgirSamata-Kurulum.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcramF5ckdSMkZpZW11WjF1S1VsMUxiSmZuNlphdnU5YzB3L2JWbS93ejJROWhzYVdxS3VCekJScG5HSUJQcGgyWEJUSm4zd3dDV0hRUXphVzc3eGNPdmc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDI0ODk3CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xN194NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjE3CnJVUmdYcWtuZW9yMXNyWStmbzRTbmFHdERkbWliY0piWGp5ODkvOXhnUDdkWW1oU2tndndnVzVVUjN5RmlheHpBVEVWVXZDN0p6YzlHd29xVUM0Q0FnPT0K",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.17/GirgirSamata-Kurulum.exe"
     }
   }
 }
