@@ -10,6 +10,8 @@
   const TIERS = ["S+", "S", "A", "B", "C", "D", "?", "???"];
   // the desktop app reads data and images from its own synced copy (window.GS_KAYNAK); the site uses relative paths
   const KAYNAK = window.GS_KAYNAK || "";
+  let veriVer = 0;
+  const vq = () => (KAYNAK && veriVer ? `?v=${veriVer}` : "");
 
   let A = [], I = [], C = [], M = {}, ITEM = new Map(), AUG = new Map();
   const S = { champ: localStorage.getItem("gs.champ") || "Teemo", tab: "verim", cq: "", aq: "", rar: "all", sort: "eff", open: null };
@@ -39,7 +41,8 @@
     if (dmg) return `<div class="gain">${label}</div>`;
     return `<div class="${v < 0 ? "loss" : "gain"}">${v < 0 ? "−" : "+"}${pct ? "%" : ""}${num(v)} ${label}</div>`;
   }).join("");
-  const pTxt = (p) => (p < 0 ? "−%" : "%") + String(Math.abs(p)).replace(".", ",");
+  const pTxt = (p) => (p < 0 ? "−%" : p > 0 ? "+%" : "%") + String(Math.abs(p)).replace(".", ",");
+  const pHTML = (p) => `${pTxt(p)}${M.icons?.goldcoins ? `<img class="gold-ico" src="${KAYNAK}img/ti/${M.icons.goldcoins}${vq()}" alt="">` : ""}`;
 
   // ---------------------------------------------------------------- slogan under the logo: another one every 25–60 s
   {
@@ -73,7 +76,7 @@
         if (t === "font") { const c = /color=['"]?(#[0-9a-fA-F]{6})/.exec(attrs); return `<span style="color:${c ? c[1] : "inherit"}">`; }
         return `<span class="g-${t}">`;
       })
-      .replace(/%i:([A-Za-z0-9_]+)%/g, (m, n) => { const f = M.icons[n.toLowerCase()]; return f ? `<img class="ti" src="${KAYNAK}img/ti/${f}" alt="">` : ""; })
+      .replace(/%i:([A-Za-z0-9_]+)%/g, (m, n) => { const f = M.icons[n.toLowerCase()]; return f ? `<img class="ti" src="${KAYNAK}img/ti/${f}${vq()}" alt="">` : ""; })
       .replace(/(<br>\s*)+$/, "");
   }
   const plain = (s) => String(s || "").replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/%i:[^%]+%/g, "").replace(/\s+/g, " ").trim();
@@ -88,7 +91,7 @@
     el.onerror = () => { const f = document.createElement("div"); f.className = (cls || "") + " fallback"; f.textContent = (label || "?").slice(0, 2); el.replaceWith(f); };
     return el;
   }
-  const augIcon = (a, cls) => `<span class="aicon ${cls || ""}" data-r="${a.r}">${a.i ? `<img src="${KAYNAK}img/augments/${a.i}" alt="" draggable="false" loading="lazy">` : ""}</span>`;
+  const augIcon = (a, cls) => `<span class="aicon ${cls || ""}" data-r="${a.r}">${a.i ? `<img src="${KAYNAK}img/augments/${a.i}${vq()}" alt="" draggable="false" loading="lazy">` : ""}</span>`;
   const champ = () => C.find((c) => c.id === S.champ) || C[0];
 
   // ---------------------------------------------------------------- tooltip (LoL style)
@@ -221,8 +224,8 @@
     el.className = "item"; el.dataset.tip = "item"; el.dataset.id = x.id;
     el.appendChild(img(itemImg(x.id), it.n, "ico"));
     const dmg = x.u === "dmg";
-    const w = Math.round(Math.max(0, Math.min(100, dmg ? (x.p / maxP) * 100 : x.p)) * 10) / 10;
-    el.insertAdjacentHTML("beforeend", `<span class="rank">#${i + 1}</span><div class="iname">${it.n}</div>${dmg ? "" : `<div class="eff" style="--p:${w}"><span class="eff-num">${pTxt(x.p)}</span></div>`}<div class="bar eff" style="--p:${w}"><i></i></div><div class="gains">${gainHTML(x.g, dmg)}</div>`);
+    const w = maxP > 0 ? Math.round(Math.max(0, Math.min(100, (x.p / maxP) * 100)) * 10) / 10 : 0;
+    el.insertAdjacentHTML("beforeend", `<span class="rank">#${i + 1}</span><div class="iname">${it.n}</div>${dmg ? "" : `<div class="eff" style="--p:${w}"><span class="eff-num">${pHTML(x.p)}</span></div>`}<div class="bar eff" style="--p:${w}"><i></i></div><div class="gains">${gainHTML(x.g, dmg)}</div>`);
     return el;
   }
   function rowEl(title, list, c) {
@@ -232,7 +235,7 @@
     if (c) h.appendChild(img(champImg(c.id), c.n));
     h.appendChild(document.createTextNode(title));
     const tr = row.querySelector(".track");
-    const maxP = Math.max(...list.map((y) => y.p), 1);
+    const maxP = Math.max(...list.map((y) => y.p), 0);
     list.forEach((x, i) => tr.appendChild(itemCard(x, i, maxP)));
     wireTrack(tr, row.querySelectorAll(".arrow"));
     return row;
@@ -267,7 +270,7 @@
         </button><div class="abody"><div><div class="ainner"></div></div></div>`;
       const peek = li.querySelector(".peek");
       t.slice(0, 3).forEach((x) => { const im = img(itemImg(x.id), ITEM.get(x.id).n, "ico"); im.dataset.tip = "item"; im.dataset.id = x.id; peek.appendChild(im); });
-      peek.insertAdjacentHTML("beforeend", `<b>${t[0].u === "dmg" ? "" : pTxt(t[0].p)}</b>`);
+      peek.insertAdjacentHTML("beforeend", `<b>${t[0].u === "dmg" ? "" : pHTML(t[0].p)}</b>`);
       li.querySelector(".ahead").onclick = () => toggle(li, a);
       frag.appendChild(li);
       if (S.open === a.id) { fillBody(li, a); requestAnimationFrame(() => li.classList.add("open")); }
@@ -377,5 +380,5 @@
   }
   start();
   // the desktop app fires this when its synced copy of the data has changed
-  addEventListener("gs-veri", () => start().catch(() => {}));
+  addEventListener("gs-veri", () => { veriVer++; start().catch(() => {}); });
 })();
