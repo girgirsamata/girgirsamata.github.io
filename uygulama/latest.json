@@ -1,11 +1,11 @@
 {
-  "version": "0.1.2",
-  "notes": "",
-  "pub_date": "2026-12-04T02:04:55.453Z",
+  "version": "0.1.6",
+  "notes": "Shift + Tab paneli, seçim kartlarında tier ve eşyalar, oyun içi ayarlar.",
+  "pub_date": "2026-12-04T10:54:12.051Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcralI4SWx1Mzc0U2dub3B2ZTlEejB6aTZlcG1aY3d3cUR2a2tYdjROQkllUzFibHZleGxjaWtUU25yUGJ2WFpYRnJVUVdvYTZZVDNFMnM3N29OK0h2N1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzQ5ODc2CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4yX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMgozY2h3Nk1zTUd3OWlHeWllZ3FqemlpTyttbktrVU5CUmZhRHdCbHdKU3lRNHJnRHF5bVZMaFU3UEtUNkM3MC90WnJyMkdYRGdFbFNrb3VYRXhwMTJEUT09Cg==",
-      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.2/GirgirSamata-Kurulum.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcralc2L2ZwNEVQMXpOVmxudHVDOVdacDlBVEtMMzNWTzFXRjk4ZUdSNCtNcFNTMjdIYlQvMHJTckwrNU9qYTQ5UTdUREZhN3oyN01DZWlPUnFtTU1NdlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzgxNjM0CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS42X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuNgpIeGsxeHRObnNLbDgzdHZjRGdSbnR4SExSMFJubVk1bW02ZDNqakVYSzhiTWJkTFpmY3pJaEJlMWhFZkwwMXRNQUUybFAzb1hTeFBicTJjbE1sdW1DQT09Cg==",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.6/GirgirSamata-Kurulum.exe"
     }
   }
 }
