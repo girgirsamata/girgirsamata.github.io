@@ -119,7 +119,15 @@
     });
   }
   addEventListener("gs-istatistik", (e) => { ist = e.detail; istCiz(true); });
-  const istGetir = () => { if (H.durum.giris && acik()) H.istatistik().catch(() => {}); };
+  let sonGetir = 0;
+  const istGetir = (zorla = true) => {
+    if (!H.durum.giris || !acik() || (!zorla && Date.now() - sonGetir < 15000)) return;
+    sonGetir = Date.now();
+    H.istatistik().catch(() => {});
+  };
+  addEventListener("focus", () => istGetir(false));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) istGetir(false); });
+  try { window.__TAURI__?.window?.getCurrentWindow?.().onFocusChanged?.((e) => { if (e.payload) istGetir(false); }); } catch {}
 
   let adOto = false, sonUid = null;
   function ciz() {

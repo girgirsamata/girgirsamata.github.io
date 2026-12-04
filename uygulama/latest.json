@@ -1,11 +1,11 @@
 {
-  "version": "0.1.12",
-  "notes": "Shift+Tab Maç sekmesinde etiketlerin üstüne gelince son maçlardaki gerçek sayılarla açıklama görünür",
-  "pub_date": "2026-12-04T20:57:45.009Z",
+  "version": "0.1.13",
+  "notes": "Profil sayfasındaki mini oyun istatistikleri pencere öne gelince yenilenir (sitede oynanan turlar uygulamada da görünür)",
+  "pub_date": "2026-12-04T21:24:18.899Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcramM1SUZpR1NGYlRxakVFTDFwVjd2VnVXMm9uYVR5Ny9vT2ZuUkJ4cUNMdmxyb01TOU5nT3V2eFJXR240ZmEvZEpERUlCRytCNjNJenY0dWxSdXpxQ0FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDE3ODU5CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjEyCk12dlJObkUxOWloS2dwdDlHdURrYjhOcFFNTXNjQ0R0SWx3RElENGRlS3lIbWRlRE5Qcnp4K3Z1bUE2M0dHa2Z5VlQzeHE3ZW1KMVdIVVpGallacUN3PT0K",
-      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.12/GirgirSamata-Kurulum.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcralg0MkcycU9TMjdRY0g2RTliQ0NWcnZGT1g3aSs3SlA5czlNcG1MOUovTVZ5bFhXYk95TFBiRFBQVERaYWgrUEE2LzVWcWd3QkQ2Wis3YnlabXhqeVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDE5NDUyCWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xM194NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjEzCjVpRUtSS2x2UzZMY0d0UmxzTzBKcGsxLzBzaEl5UFFVVlZ1YXhmNFhBRXZrRC9IYS8xZWl4Q3ZxMU1ST01oOHp0SXQ4d0FJRVBVS1N6RzFyRmJmSEJ3PT0K",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.13/GirgirSamata-Kurulum.exe"
     }
   }
 }
