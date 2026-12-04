@@ -2,10 +2,12 @@
 // Data comes from data/*.json (Tools/veri-guncelle.mjs). Efficiency comes from data/verim.json and, for the selected
 // champion, data/verim-sampiyon/<id>.json (Tools/verim-hesapla.mjs): only augments whose effect depends on item stats are
 // listed, ranked by what they give the selected champion through the items that suit it.
+// Texts: js/dil.js (window.GSD, Türkçe / English); game texts of the chosen language come from data/ or data/en/.
 
 (() => {
   const $ = (id) => document.getElementById(id);
-  const RAR = { silver: "Gümüş", gold: "Altın", prism: "Prizmatik" };
+  const G = window.GSD;
+  const RAR = new Proxy({}, { get: (_, k) => G.t("nadir")[k] });
   const RAR_ORDER = { prism: 0, gold: 1, silver: 2 };
   const TIERS = ["S+", "S", "A", "B", "C", "D", "?", "???"];
   // the desktop app reads data and images from its own synced copy (window.GS_KAYNAK); the site uses relative paths
@@ -29,43 +31,40 @@
       load(`tier-sampiyon/${id}.json`).catch(() => null),
     ]).then(([v, tr]) => { if (t === cvToken) { CV = v; CT = tr; } });
   }
-  const STAT_TR = {
-    ad: ["Saldırı Gücü"], ap: ["Yetenek Gücü"], as: ["Saldırı Hızı", true], hp: ["Can"], armor: ["Zırh"], mr: ["Büyü Direnci"],
-    crit: ["Kritik Vuruş İhtimali", true], ah: ["Yetenek Hızı"], lethality: ["Zırh Deşme"], hsp: ["İyileştirme ve Kalkan Gücü", true],
-    mana: ["Mana"], ms: ["Hareket Hızı"], msp: ["Hareket Hızı", true], critdmg: ["Kritik Vuruş Hasarı", true], mpen: ["Büyü Nüfuzu"],
-    arpen: ["Zırh Delme", true], mpenp: ["Büyü Nüfuzu", true], ls: ["Can Çalma", true], omni: ["Mutlak Sömürü", true],
-    onhit: ["İsabet Etkileri", true],
-    dmg_onhit: ["İsabet Hasarı"], dmg_sb: ["Büyülükılıç Hasarı"], dmg_bee: ["Kovan Hasarı"], dmg_cone: ["Alan Hasarı"],
-    dmg_crit: ["Kritik Pasif Hasarı"], heal_sb: ["Büyülükılıç İyileştirmesi"],
-  };
-  const num = (v) => String(Math.round(Math.abs(v) * 10) / 10).replace(".", ",");
+  // stats shown as a percentage; names come from the language (GSD "stat")
+  const STAT_PCT = new Set(["as", "crit", "hsp", "msp", "critdmg", "arpen", "mpenp", "ls", "omni", "onhit"]);
+  const num = (v) => G.ondalik(Math.round(Math.abs(v) * 10) / 10);
   const gainHTML = (g, dmg) => Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
-    const [label, pct] = STAT_TR[k] || [k];
+    const label = G.t("stat")[k] || k, pct = STAT_PCT.has(k);
     if (dmg) return `<div class="gain">${label}</div>`;
-    return `<div class="${v < 0 ? "loss" : "gain"}">${v < 0 ? "−" : "+"}${pct ? "%" : ""}${num(v)} ${label}</div>`;
+    return `<div class="${v < 0 ? "loss" : "gain"}">${v < 0 ? "−" : "+"}${pct ? G.yuzde(num(v)) : num(v)} ${label}</div>`;
   }).join("");
-  const pTxt = (p) => (p < 0 ? "−%" : p > 0 ? "+%" : "%") + String(Math.abs(p)).replace(".", ",");
+  const pTxt = (p) => (p < 0 ? "−" : p > 0 ? "+" : "") + G.yuzde(G.ondalik(Math.abs(p)));
   const pHTML = (p) => `${pTxt(p)}${M.icons?.goldcoins ? `<img class="gold-ico" src="${KAYNAK}img/ti/${M.icons.goldcoins}${vq()}" alt="">` : ""}`;
 
   // ---------------------------------------------------------------- slogan under the logo: another one every 25–60 s
   {
-    const POOL = ["Sonsuz Eğlence...", "BİTİRMEYİN EĞLENEK", "bitiren top", "Eğlencenin Merkezi", "ashe çaresiz mutsuz", "5 preyiz kankam ses gel", "by ufuk teyze"];
+    const POOL = () => G.t("slogan");
     const el = document.querySelector(".brand small");
     const STEP = 22, OUT = 340, IN = 560;
     const letters = (s, cls) => [...s].map((c, i) => `<i class="${cls}" style="--d:${i * STEP}ms" aria-hidden="true">${c}</i>`).join("");
     const later = () => setTimeout(swap, 25000 + Math.random() * 35000);
     function swap() {
       if (document.hidden) { document.addEventListener("visibilitychange", () => setTimeout(swap, 1500), { once: true }); return; }
-      const cur = el.textContent;
+      const cur = el.textContent, pool = POOL();
       let s;
-      do s = POOL[Math.floor(Math.random() * POOL.length)]; while (s === cur);
+      do s = pool[Math.floor(Math.random() * pool.length)]; while (s === cur);
       el.innerHTML = letters(cur, "out");
       setTimeout(() => {
         el.innerHTML = letters(s, "in");
         setTimeout(() => { el.textContent = s; later(); }, IN + s.length * STEP);
       }, OUT + cur.length * STEP);
     }
-    if (el) later();
+    if (el) {
+      el.textContent = POOL()[0];
+      later();
+      addEventListener("gs-dil", () => { el.textContent = POOL()[0]; });
+    }
   }
 
   // ---------------------------------------------------------------- game text → HTML
@@ -158,9 +157,9 @@
     } else sp.style.backgroundImage = `url("${url}")`;
   }
   function renderStrip() {
-    const q = S.cq.toLocaleLowerCase("tr");
+    const q = G.kucuk(S.cq);
     const st = $("strip"); st.innerHTML = "";
-    C.filter((c) => c.n.toLocaleLowerCase("tr").includes(q)).forEach((c, i) => {
+    C.filter((c) => G.kucuk(c.n).includes(q)).forEach((c, i) => {
       const b = document.createElement("button");
       b.className = "ch" + (c.id === S.champ ? " on" : "") + (i < 24 ? " enter" : "");
       b.style.setProperty("--i", i); b.title = c.n;
@@ -205,7 +204,7 @@
 
   // ---------------------------------------------------------------- filters
   function renderChips() {
-    const opts = [["all", "Tümü"], ["silver", "Gümüş"], ["gold", "Altın"], ["prism", "Prizmatik"]];
+    const opts = ["all", "silver", "gold", "prism"].map((k) => [k, G.t("nadir")[k]]);
     $("chips").innerHTML = opts.map(([k, n]) => `<button class="chip ${S.rar === k ? "on" : ""}" data-r="${k}">${k !== "all" ? `<span class="dot" style="background:var(--r-${k})"></span>` : ""}${n}</button>`).join("");
   }
   const rerender = () => renderAugs();
@@ -213,7 +212,7 @@
   $("aq").addEventListener("input", (e) => { S.aq = e.target.value; rerender(); });
   $("sort").addEventListener("change", (e) => { S.sort = e.target.value; renderAugs(); });
   function filtered() {
-    const q = S.aq.toLocaleLowerCase("tr");
+    const q = G.kucuk(S.aq);
     return A.filter((a) => best(a).length && (S.rar === "all" || a.r === S.rar) && (!q || a._q.includes(q)));
   }
 
@@ -247,8 +246,8 @@
     const inner = li.querySelector(".ainner"); inner.innerHTML = "";
     inner.insertAdjacentHTML("beforeend", `<div class="afull" data-r="${a.r}">${game(a.t || a.d)}</div>`);
     const c = champ(), own = best(a);
-    if (CV) inner.appendChild(rowEl(`${c.n} için en verimli eşyalar`, own, c));
-    if (top8(a).length) inner.appendChild(rowEl(CV ? "Genel en verimli eşyalar" : "En verimli eşyalar", top8(a)));
+    if (CV) inner.appendChild(rowEl(G.t("esya.sampiyon", { c: c.n }), own, c));
+    if (top8(a).length) inner.appendChild(rowEl(G.t(CV ? "esya.genel" : "esya.tum"), top8(a)));
   }
   function renderAugs() {
     if (S.tab === "tier") return renderTier();
@@ -256,10 +255,10 @@
     if (S.sort === "eff") list.sort((a, b) => {
       const ba = best(a)[0], bb = best(b)[0];
       const da = ba.u === "dmg" ? 1 : 0, db = bb.u === "dmg" ? 1 : 0;
-      return da - db || bb.p - ba.p || a.n.localeCompare(b.n, "tr");
+      return da - db || bb.p - ba.p || G.sirala(a.n, b.n);
     });
-    if (S.sort === "name") list.sort((a, b) => a.n.localeCompare(b.n, "tr"));
-    if (S.sort === "rar") list.sort((a, b) => RAR_ORDER[a.r] - RAR_ORDER[b.r] || a.n.localeCompare(b.n, "tr"));
+    if (S.sort === "name") list.sort((a, b) => G.sirala(a.n, b.n));
+    if (S.sort === "rar") list.sort((a, b) => RAR_ORDER[a.r] - RAR_ORDER[b.r] || G.sirala(a.n, b.n));
     const ul = $("augs"); ul.innerHTML = "";
     const frag = document.createDocumentFragment();
     list.forEach((a, i) => {
@@ -299,7 +298,7 @@
     const box = $("tiers"); box.innerHTML = "";
     const TM = CT?.t || TIER?.t;
     if (!TM) return;
-    const q = S.aq.toLocaleLowerCase("tr");
+    const q = G.kucuk(S.aq);
     const groups = new Map(TIERS.map((t) => [t, []]));
     for (const a of A) {
       if ((S.rar !== "all" && a.r !== S.rar) || (q && !a._q.includes(q))) continue;
@@ -308,7 +307,7 @@
     let n = 0;
     for (const [t, list] of groups) {
       if (!list.length) continue;
-      list.sort((x, y) => (TM[y.id]?.s ?? 0) - (TM[x.id]?.s ?? 0) || x.n.localeCompare(y.n, "tr"));
+      list.sort((x, y) => (TM[y.id]?.s ?? 0) - (TM[x.id]?.s ?? 0) || G.sirala(x.n, y.n));
       const row = document.createElement("div");
       row.className = "trow enter"; row.dataset.t = t; row.style.setProperty("--i", n++);
       row.innerHTML = `<div class="tlabel"><span>${t}</span></div><div class="tgrid"></div>`;
@@ -369,25 +368,27 @@
   addEventListener("hashchange", route);
 
   // ---------------------------------------------------------------- app page: the latest release's version (uygulama/latest.json)
-  let surumAlindi = false;
+  let surumAlindi = false, surum = "";
+  const surumYaz = () => { if (surum) $("uysurum").textContent = G.t("uy.surum", { v: surum }); };
   function uygulamaSurumu() {
     if (surumAlindi) return;
     surumAlindi = true;
     fetch(`uygulama/latest.json?${stamp}`).then((r) => r.json()).then((j) => {
-      if (j?.version) $("uysurum").textContent = `Sürüm ${j.version} · Windows 10 / 11`;
+      if (j?.version) { surum = j.version; surumYaz(); }
     }).catch(() => { surumAlindi = false; });
   }
+  addEventListener("gs-dil", surumYaz);
 
   // ---------------------------------------------------------------- start
   const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
-  const load = (f) => fetch(`${KAYNAK}data/${f}?${stamp}`).then((r) => r.json());
+  const load = (f) => fetch(`${KAYNAK}data/${G.veri(f)}?${stamp}`).then((r) => r.json());
   let started = false;
   function start() {
     return Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json"), load("tier.json").catch(() => null)]).then(async ([a, i, c, m, v, t]) => {
       A = a; I = i; C = c; M = m; VERIM = v; TIER = t; AUG = new Map(); ITEM = new Map();
       if (!C.some((x) => x.id === S.champ)) S.champ = C[0].id;
       await loadChampData(S.champ);
-      for (const x of A) { x._short = game(x.d).replace(/<br>/g, " "); x._q = (x.n + " " + plain(x.d)).toLocaleLowerCase("tr"); AUG.set(x.id, x); }
+      for (const x of A) { x._short = game(x.d).replace(/<br>/g, " "); x._q = G.kucuk(x.n + " " + plain(x.d)); AUG.set(x.id, x); }
       for (const x of I) ITEM.set(x.id, x);
       renderHero(false); renderStrip(); renderChips(); renderAugs();
       if (!started) { started = true; route(); document.fonts.ready.then(moveInk); }
@@ -396,6 +397,8 @@
   start();
   // the desktop app fires this when its synced copy of the data has changed
   addEventListener("gs-veri", () => { veriVer++; start().catch(() => {}); });
+  // language changed (js/dil.js): the game texts of that language are loaded and everything is drawn again
+  addEventListener("gs-dil", () => { start().catch(() => {}); });
   // the desktop app fires this with the champion it sees in a Şamata game (the client's id, e.g. "MonkeyKing")
   addEventListener("gs-sampiyon", (e) => {
     const id = String(e.detail || "");

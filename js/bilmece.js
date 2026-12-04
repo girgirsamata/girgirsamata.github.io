@@ -6,7 +6,9 @@ import { today, msToNextDay, dailyAnswer } from "./gunluk.js";
 
 const API = "https://girgirsamata-api.kiwibase-sso.workers.dev";
 const $ = (id) => document.getElementById(id);
-const COLS = [["Şampiyon"], ["Cinsiyet", "g"], ["Pozisyon(lar)", "pos"], ["Tür", "sp"], ["Kaynak", "res"], ["Menzil tipi", "rng"], ["Bölge(ler)", "reg"], ["Çıkış yılı", "y"]];
+const D = window.GSD;
+// column keys; their names come from the language (js/dil.js "bil.sutun"), values from data/ or data/en/bilmece.json
+const COLS = [[0], [1, "g"], [2, "pos"], [3, "sp"], [4, "res"], [5, "rng"], [6, "reg"], [7, "y"]];
 const FLIP_MS = 260;
 const PEOPLE = `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6v.5h-13z"/><circle cx="17" cy="9" r="2.8" opacity=".75"/><path d="M15.2 13.7c3.6-.4 6.3 1.8 6.3 5.3v1h-4.4c0-2.6-.7-4.7-1.9-6.3z" opacity=".75"/></svg>`;
 const ARROW = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 4 12h5v9h6v-9h5z"/></svg>`;
@@ -52,7 +54,7 @@ function cell(guess, ans, key) {
 // ---------------------------------------------------------------- render
 function badge(id) {
   if (S.mode !== "gunluk" || S.counts[id] == null) return "";
-  return `<span class="bl-count">${PEOPLE}${S.counts[id].toLocaleString("tr-TR")}</span>`;
+  return `<span class="bl-count">${PEOPLE}${S.counts[id].toLocaleString(D.yerel())}</span>`;
 }
 function rowEl(id, animate) {
   const c = BY.get(id), a = BY.get(G.a);
@@ -69,14 +71,15 @@ function rowEl(id, animate) {
 }
 function renderGrid() {
   const g = $("blgrid");
-  g.innerHTML = `<div class="bl-row bl-headrow">${COLS.map(([n]) => `<div>${n}</div>`).join("")}</div>`;
+  const ad = D.t("bil.sutun");
+  g.innerHTML = `<div class="bl-row bl-headrow">${COLS.map(([i]) => `<div>${ad[i]}</div>`).join("")}</div>`;
   [...G.g].reverse().forEach((id) => g.appendChild(rowEl(id, false)));
   $("blgridwrap").hidden = !G.g.length;
 }
 function renderInfo() {
   const el = $("blinfo");
   if (S.mode !== "gunluk" || S.solved == null) { el.innerHTML = ""; return; }
-  el.innerHTML = `<b>${S.solved.toLocaleString("tr-TR")}</b> kişi çoktan buldu!`;
+  el.innerHTML = D.t("bil.buldu", { n: S.solved.toLocaleString(D.yerel()) });
 }
 function countdown() {
   clearInterval(S.timer);
@@ -97,8 +100,8 @@ function renderWin(animate) {
   const c = BY.get(G.a);
   w.innerHTML = `<div class="bl-win-bg" style="background-image:url('${splash(c.id)}')"></div>
     <div class="bl-win-in"><img class="bl-win-p" src="${champImg(c.id)}" alt="">
-      <div><div class="bl-win-t">Tebrikler!</div><div class="bl-win-n">${c.n}</div><div class="bl-win-s">${G.g.length}. denemede buldun</div></div>
-      ${S.mode === "gunluk" ? `<div class="bl-next">Sonraki bilmece<b>--:--:--</b></div>` : `<button class="bl-btn" id="blnew">Yeni Bilmece</button>`}
+      <div><div class="bl-win-t">${D.t("bil.tebrik")}</div><div class="bl-win-n">${c.n}</div><div class="bl-win-s">${D.t("bil.deneme", { n: G.g.length })}</div></div>
+      ${S.mode === "gunluk" ? `<div class="bl-next">${D.t("bil.sonraki")}<b>--:--:--</b></div>` : `<button class="bl-btn" id="blnew">${D.t("bil.yeni")}</button>`}
     </div>`;
   if (animate) { w.classList.remove("in"); void w.offsetWidth; w.classList.add("in"); }
   if (S.mode === "gunluk") countdown();
@@ -190,15 +193,25 @@ function start() {
   if (S.mode === "gunluk") fetchStats();
 }
 
+// the champion list in the page's language (names and column values); answers and guesses are kept by champion id
+async function veriYukle() {
+  const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
+  const [list, meta] = await Promise.all([fetch(`data/${D.veri("bilmece.json")}?${stamp}`).then((r) => r.json()), fetch(`data/meta.json?${stamp}`).then((r) => r.json())]);
+  L = list; DD = meta.dd; BY = new Map();
+  for (const c of L) { c._k = [norm(c.n), ...c.n.split(/[\s'.&]+/).map(norm)].filter(Boolean); BY.set(c.id, c); }
+}
 async function init() {
   if (started) return;
   started = true;
-  const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
-  const [list, meta] = await Promise.all([fetch(`data/bilmece.json?${stamp}`).then((r) => r.json()), fetch(`data/meta.json?${stamp}`).then((r) => r.json())]);
-  L = list; DD = meta.dd;
-  for (const c of L) { c._k = [norm(c.n), ...c.n.split(/[\s'.&]+/).map(norm)].filter(Boolean); BY.set(c.id, c); }
+  await veriYukle();
   start();
 }
+addEventListener("gs-dil", async () => {
+  if (!started) return;
+  await veriYukle();
+  renderInfo(); renderGrid(); renderWin(false);
+  if (!$("bllist").hidden) renderList();
+});
 const onRoute = () => { if (location.hash === "#bilmece") init(); };
 addEventListener("hashchange", onRoute);
 onRoute();

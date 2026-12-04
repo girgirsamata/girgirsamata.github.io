@@ -1,11 +1,11 @@
 {
-  "version": "0.1.8",
-  "notes": "Maç sekmesi: oyuncuların son 20 maçı artık Riot ID ile çekiliyor (rank, özet ve etiketler doluyor), rank amblemleri görünüyor, şampiyon görselleri yüze ortalandı.",
-  "pub_date": "2026-12-04T11:53:02.072Z",
+  "version": "0.1.9",
+  "notes": "İngilizce dil desteği, seçimde takım analizi önceden çekilir, X Bağımlısı etiketi, mana ölçeklemeli eklenti/eşya açıklamaları düzeltildi",
+  "pub_date": "2026-12-04T15:17:24.351Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcrallkbGxUeDVPdm9LTzEreGRsNEdIV1JxS0FqN3JnREFudmh3b0UwTXB2bUZ5NTFRNDF2L0twemRIWi9ZZWIrNTNMVGVjRWZIeEl5cG1xRlZNQkd0ckFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzg1MTYzCWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS44X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuOAowbGFDZ0lXYzFOaDV1ekx0VGJpK3R6YzAvemJhVHlkMndjZmNtbzZDOGhCMlhIK3ZNSmVXNnRiQm4yZmN1UGQrMFNHaGhybnlVOS94RkpPWjlTTU5EQT09Cg==",
-      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.8/GirgirSamata-Kurulum.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcramV0c3RicmliYVA0OXVxNnNocGwxZnUvSWhQQkR5ako5RDdBMzlzL3NDV3piNnlXQy9mR2toemp4dEl5QTV0R0VpaVMvVDhWZjYyamlTZVA3ZERhMVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzk3NDI1CWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS45X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuOQpQVmt5ZGYzQmZWNDQ1SFZVbVBqV21CckYyUzdZSklJV3dkL2FGa3hsN0lqWjBTMnRDVExYWkN1MTg2WG9QY0Q3bG1La2NzNFZUVldCMll2MlpkcTVDdz09Cg==",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.9/GirgirSamata-Kurulum.exe"
     }
   }
 }

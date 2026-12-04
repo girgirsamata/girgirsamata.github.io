@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GırgırŞamata</title>
-<link rel="icon" href="img/logo.svg?b=20261204145318" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?b=20261204145318">
+<link rel="icon" href="img/logo.svg?b=20261204181741" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?b=20261204181741">
+<script src="js/dil.js?b=20261204181741"></script>
 </head>
 <body>
 <div class="bgfx"></div>
 
 <header class="topbar">
   <a class="brand" href="#">
-    <img class="mark" src="img/logo.svg?b=20261204145318" alt="">
+    <img class="mark" src="img/logo.svg?b=20261204181741" alt="">
     <span><b>GırgırŞamata</b><small>Sonsuz Eğlence...</small></span>
   </a>
   <nav class="nav" id="nav">
-    <a href="#" data-page="bulucu" class="on">Verim Bulucu</a>
-    <a href="#mini" data-page="mini">Mini Oyunlar</a>
-    <a href="#uygulama" data-page="uygulama">Uygulama</a>
+    <a href="#" data-page="bulucu" class="on" data-yazi="nav.bulucu">Verim Bulucu</a>
+    <a href="#mini" data-page="mini" data-yazi="nav.mini">Mini Oyunlar</a>
+    <a href="#uygulama" data-page="uygulama" data-yazi="nav.uygulama">Uygulama</a>
   </nav>
+  <div class="dil-sec" role="group" aria-label="Dil / Language"><button type="button" data-d="tr" lang="tr">TR</button><button type="button" data-d="en" lang="en">EN</button><i></i></div>
 </header>
 
 <main>
@@ -34,28 +36,28 @@
       <div class="picker">
         <label class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="cq" placeholder="Şampiyon ara" autocomplete="off">
+          <input id="cq" placeholder="Şampiyon ara" data-yazi-ph="ara.sampiyon" autocomplete="off">
         </label>
         <div class="strip" id="strip"></div>
       </div>
     </section>
 
     <div class="tabs" id="tabs">
-      <button class="tab on" data-tab="verim">Eklenti Verimi</button>
-      <button class="tab" data-tab="tier">Tier Listesi</button>
+      <button class="tab on" data-tab="verim" data-yazi="sekme.verim">Eklenti Verimi</button>
+      <button class="tab" data-tab="tier" data-yazi="sekme.tier">Tier Listesi</button>
       <span class="tab-ink" id="tabink"></span>
     </div>
 
     <div class="toolbar">
       <label class="search" id="aqwrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="aq" placeholder="Eklenti ara" autocomplete="off">
+        <input id="aq" placeholder="Eklenti ara" data-yazi-ph="ara.eklenti" autocomplete="off">
       </label>
       <div class="chips" id="chips"></div>
       <select class="sel" id="sort">
-        <option value="eff">En yüksek verim</option>
-        <option value="name">İsme göre</option>
-        <option value="rar">Nadirliğe göre</option>
+        <option value="eff" data-yazi="sira.verim">En yüksek verim</option>
+        <option value="name" data-yazi="sira.ad">İsme göre</option>
+        <option value="rar" data-yazi="sira.nadir">Nadirliğe göre</option>
       </select>
     </div>
 
@@ -66,30 +68,25 @@
   </div>
 
   <div class="page" id="page-mini" hidden>
-    <h2 class="ptitle">Mini Oyunlar</h2>
+    <h2 class="ptitle" data-yazi="nav.mini">Mini Oyunlar</h2>
     <div class="games">
       <a class="game-card play" href="#bilmece">
         <div class="game-art bl-art"><span class="ok"></span><span class="part"></span><span class="no"></span><span class="ok"></span></div>
-        <h3>Şampiyon Bilmecesi</h3>
-        <span class="soon">Oyna</span>
+        <h3 data-yazi="bil.ad">Şampiyon Bilmecesi</h3>
+        <span class="soon" data-yazi="oyna">Oyna</span>
       </a>
-      <div class="game-card">
-        <div class="game-art"><span></span><span></span><span></span></div>
-        <h3>Hangisi Daha Verimli?</h3>
-        <span class="soon">Yakında</span>
-      </div>
     </div>
   </div>
 
   <div class="page" id="page-uygulama" hidden>
     <section class="uy-hero">
-      <div class="uy-logo"><img src="img/logo.svg?b=20261204145318" alt=""></div>
+      <div class="uy-logo"><img src="img/logo.svg?b=20261204181741" alt=""></div>
       <div class="uy-bas">
-        <h2 class="ptitle">GırgırŞamata Uygulaması</h2>
+        <h2 class="ptitle" data-yazi="uy.baslik">GırgırŞamata Uygulaması</h2>
         <div class="uy-indir">
           <a class="uy-btn" href="https://github.com/girgirsamata/girgirsamata.github.io/releases/latest/download/GirgirSamata-Kurulum.exe">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>
-            İndir
+            <span data-yazi="uy.indir">İndir</span>
           </a>
           <span class="uy-surum" id="uysurum">Windows 10 / 11</span>
         </div>
@@ -98,45 +95,45 @@
     <div class="uy-ozellikler">
       <div class="game-card uy-kart">
         <div class="uy-art art-panel"><i class="ph"></i><i class="pr" data-t="S"></i><i class="pr" data-t="A"></i><i class="pr" data-t="B"></i><i class="pr" data-t="C"></i><b>Shift</b><b>Tab</b></div>
-        <h3>Shift + Tab Paneli</h3>
+        <h3 data-yazi="uy.panel">Shift + Tab Paneli</h3>
       </div>
       <div class="game-card uy-kart">
         <div class="uy-art art-kart"><i data-t="A"></i><i data-t="S" class="en"></i><i data-t="B"></i></div>
-        <h3>Seçim Kartlarında Tier ve Eşyalar</h3>
+        <h3 data-yazi="uy.kart">Seçim Kartlarında Tier ve Eşyalar</h3>
       </div>
       <div class="game-card uy-kart">
         <div class="uy-art art-oto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8m0-4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4"/></svg></div>
-        <h3>Hep Güncel</h3>
+        <h3 data-yazi="uy.guncel">Hep Güncel</h3>
       </div>
     </div>
   </div>
 
   <div class="page" id="page-bilmece" hidden>
     <div class="bl-top">
-      <h2 class="ptitle">Şampiyon Bilmecesi</h2>
-      <div class="seg" id="blmode"><button data-m="gunluk">Günün Bilmecesi</button><button data-m="sonsuz">Sonsuz</button></div>
+      <h2 class="ptitle" data-yazi="bil.ad">Şampiyon Bilmecesi</h2>
+      <div class="seg" id="blmode"><button data-m="gunluk" data-yazi="bil.gunluk">Günün Bilmecesi</button><button data-m="sonsuz" data-yazi="bil.sonsuz">Sonsuz</button></div>
     </div>
     <div class="bl-info" id="blinfo"></div>
     <div class="bl-input" id="blinput">
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="blq" placeholder="Şampiyon adı yaz" autocomplete="off" spellcheck="false">
+        <input id="blq" placeholder="Şampiyon adı yaz" data-yazi-ph="bil.yaz" autocomplete="off" spellcheck="false">
       </label>
       <ul class="bl-list" id="bllist" hidden></ul>
     </div>
     <div class="bl-win" id="blwin" hidden></div>
     <div class="bl-gridwrap" id="blgridwrap" hidden><div class="bl-grid" id="blgrid"></div></div>
     <div class="bl-legend">
-      <span><i class="ok"></i>Doğru</span><span><i class="part"></i>Kısmi</span><span><i class="no"></i>Yanlış</span>
-      <span><i class="no up"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 4 12h5v9h6v-9h5z"/></svg></i>Daha yüksek</span>
-      <span><i class="no down"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 4 12h5v9h6v-9h5z"/></svg></i>Daha düşük</span>
+      <span><i class="ok"></i><span data-yazi="bil.dogru">Doğru</span></span><span><i class="part"></i><span data-yazi="bil.kismi">Kısmi</span></span><span><i class="no"></i><span data-yazi="bil.yanlis">Yanlış</span></span>
+      <span><i class="no up"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 4 12h5v9h6v-9h5z"/></svg></i><span data-yazi="bil.yuksek">Daha yüksek</span></span>
+      <span><i class="no down"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 4 12h5v9h6v-9h5z"/></svg></i><span data-yazi="bil.dusuk">Daha düşük</span></span>
     </div>
   </div>
 </main>
 
 <div class="ltt" id="tip" role="tooltip"></div>
 
-<script src="js/app.js?b=20261204145318"></script>
-<script type="module" src="js/bilmece.js?b=20261204145318"></script>
+<script src="js/app.js?b=20261204181741"></script>
+<script type="module" src="js/bilmece.js?b=20261204181741"></script>
 </body>
 </html>

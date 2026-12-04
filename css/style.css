@@ -71,6 +71,24 @@ img { display: block; }
 .nav a.on { color: var(--text); }
 .nav a.on::after { transform: scaleX(1); }
 
+/* ---------- Dil (TR / EN): seçili olanın altında kayan çerçeve ---------- */
+.dil-sec { position: relative; display: flex; flex: none; margin-left: auto; border: 1px solid var(--line); background: #0b1324; }
+.dil-sec button {
+  position: relative; z-index: 1; padding: 6px 10px; border: 0; background: none; cursor: pointer; color: var(--muted);
+  font: 700 12px var(--font-head); letter-spacing: .1em; transition: color var(--mid);
+}
+.dil-sec button:hover { color: var(--soft); }
+.dil-sec button.on { color: var(--text); }
+.dil-sec i {
+  position: absolute; top: -1px; bottom: -1px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); pointer-events: none;
+  border: 1px solid var(--accent); background: var(--accent-soft); transition: transform var(--mid) var(--ease), width var(--mid) var(--ease);
+}
+.dil-sec:not(.hazir) i { transition: none; }
+/* İngilizce açılışta Türkçe metin görünmesin; dil değişirken içerik kısaca solar */
+html.dil-bekle body { opacity: 0; }
+main, .nav, .brand small, .govde, .ayarlar > :not(.ayar-bas), .pbody, .ptabs { transition: opacity 170ms ease; }
+html.dil-degis :is(main, .nav, .brand small, .govde, .ayarlar > :not(.ayar-bas), .pbody, .ptabs) { opacity: 0; }
+
 main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 120px; }
 .page { animation: rise var(--slow) var(--ease) both; }
 
@@ -456,6 +474,8 @@ a.game-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .brand span { display: none; }
   .nav { margin-left: auto; gap: 0; }
   .nav a { padding: 8px 7px; font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
+  .dil-sec { margin-left: 0; }
+  .dil-sec button { padding: 5px 7px; font-size: 11px; letter-spacing: .04em; }
   .nav a::after { left: 7px; right: 7px; }
 }
 @media (max-width: 400px) {
