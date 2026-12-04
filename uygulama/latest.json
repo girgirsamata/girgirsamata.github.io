@@ -1,0 +1,11 @@
+{
+  "version": "0.1.1",
+  "notes": "Ayarlar düğmeleri artık ne yaptığını gösteriyor; bekleyen güncelleme Şimdi kur ile hemen kurulabiliyor.",
+  "pub_date": "2026-12-04T01:49:08.861Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMHNnQlROaVcrallERDVreDZVVERXVGF4Z2ZYS09rekNvNkNtY1Vaa0ZGVEVwVzM0N0F3b3NNRXdVVkZoV2p6T2J5M1dqWWRYY2VXM3FtU2IrUWIrSHZkbzdlWGJwUXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzQ4OTMwCWZpbGU6R8SxcmfEsXLFnmFtYXRhXzAuMS4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMQowQ2s0UU5OV0g3QXh5UG1ydDl4N1Y0RE1rSER6U3JzSjlxeVhnL1k1VXBMeExLUU9TdmcxVDRBNUtwTk5uOExWREw5d0lvaXJMdVA0akxaOHRIV21DQT09Cg==",
+      "url": "https://github.com/girgirsamata/girgirsamata.github.io/releases/download/v0.1.1/GirgirSamata-Kurulum.exe"
+    }
+  }
+}

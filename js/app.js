@@ -8,6 +8,8 @@
   const RAR = { silver: "Gümüş", gold: "Altın", prism: "Prizmatik" };
   const RAR_ORDER = { prism: 0, gold: 1, silver: 2 };
   const TIERS = ["S+", "S", "A", "B", "C", "D", "?", "???"];
+  // the desktop app reads data and images from its own synced copy (window.GS_KAYNAK); the site uses relative paths
+  const KAYNAK = window.GS_KAYNAK || "";
 
   let A = [], I = [], C = [], M = {}, ITEM = new Map(), AUG = new Map();
   const S = { champ: localStorage.getItem("gs.champ") || "Teemo", tab: "verim", cq: "", aq: "", rar: "all", sort: "eff", open: null };
@@ -71,7 +73,7 @@
         if (t === "font") { const c = /color=['"]?(#[0-9a-fA-F]{6})/.exec(attrs); return `<span style="color:${c ? c[1] : "inherit"}">`; }
         return `<span class="g-${t}">`;
       })
-      .replace(/%i:([A-Za-z0-9_]+)%/g, (m, n) => { const f = M.icons[n.toLowerCase()]; return f ? `<img class="ti" src="img/ti/${f}" alt="">` : ""; })
+      .replace(/%i:([A-Za-z0-9_]+)%/g, (m, n) => { const f = M.icons[n.toLowerCase()]; return f ? `<img class="ti" src="${KAYNAK}img/ti/${f}" alt="">` : ""; })
       .replace(/(<br>\s*)+$/, "");
   }
   const plain = (s) => String(s || "").replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/%i:[^%]+%/g, "").replace(/\s+/g, " ").trim();
@@ -86,7 +88,7 @@
     el.onerror = () => { const f = document.createElement("div"); f.className = (cls || "") + " fallback"; f.textContent = (label || "?").slice(0, 2); el.replaceWith(f); };
     return el;
   }
-  const augIcon = (a, cls) => `<span class="aicon ${cls || ""}" data-r="${a.r}">${a.i ? `<img src="img/augments/${a.i}" alt="" draggable="false" loading="lazy">` : ""}</span>`;
+  const augIcon = (a, cls) => `<span class="aicon ${cls || ""}" data-r="${a.r}">${a.i ? `<img src="${KAYNAK}img/augments/${a.i}" alt="" draggable="false" loading="lazy">` : ""}</span>`;
   const champ = () => C.find((c) => c.id === S.champ) || C[0];
 
   // ---------------------------------------------------------------- tooltip (LoL style)
@@ -171,7 +173,10 @@
     loadChampVerim(id).then(() => { if (S.champ === id) renderAugs(); });
   }
   $("cq").addEventListener("input", (e) => { S.cq = e.target.value; renderStrip(); });
-  $("strip").addEventListener("wheel", (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); $("strip").scrollLeft += e.deltaY; } }, { passive: false });
+  $("strip").addEventListener("wheel", (e) => {
+    const st = $("strip");
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && st.scrollWidth > st.clientWidth) { e.preventDefault(); st.scrollLeft += e.deltaY; }
+  }, { passive: false });
 
   // ---------------------------------------------------------------- tabs
   function moveInk() {
@@ -275,7 +280,12 @@
     if (was) { S.open = null; return; }
     S.open = a.id; fillBody(li, a);
     void li.offsetWidth; li.classList.add("open");
-    setTimeout(() => { const r = li.getBoundingClientRect(); if (r.bottom > innerHeight - 30) scrollBy({ top: Math.min(r.top - 90, r.bottom - innerHeight + 40), behavior: "smooth" }); }, 480);
+    // the page scrolls on the site; in the desktop app the list has its own scroll area ([data-kaydir])
+    setTimeout(() => {
+      const sc = li.closest("[data-kaydir]"), box = sc ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+      const r = li.getBoundingClientRect(), gap = sc ? 16 : 90;
+      if (r.bottom > box.bottom - 30) (sc || window).scrollBy({ top: Math.min(r.top - box.top - gap, r.bottom - box.bottom + 40), behavior: "smooth" });
+    }, 480);
   }
 
   // ---------------------------------------------------------------- tier list (data/tier.json: Tools/tier-verisi.mjs)
@@ -352,14 +362,20 @@
 
   // ---------------------------------------------------------------- start
   const stamp = document.querySelector('script[src*="app.js"]').src.split("?")[1] || "";
-  const load = (f) => fetch(`data/${f}?${stamp}`).then((r) => r.json());
-  Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json"), load("tier.json").catch(() => null)]).then(async ([a, i, c, m, v, t]) => {
-    A = a; I = i; C = c; M = m; VERIM = v; TIER = t;
-    if (!C.some((x) => x.id === S.champ)) S.champ = C[0].id;
-    await loadChampVerim(S.champ);
-    for (const x of A) { x._short = game(x.d).replace(/<br>/g, " "); x._q = (x.n + " " + plain(x.d)).toLocaleLowerCase("tr"); AUG.set(x.id, x); }
-    for (const x of I) ITEM.set(x.id, x);
-    renderHero(false); renderStrip(); renderChips(); renderAugs(); route();
-    document.fonts.ready.then(moveInk);
-  });
+  const load = (f) => fetch(`${KAYNAK}data/${f}?${stamp}`).then((r) => r.json());
+  let started = false;
+  function start() {
+    return Promise.all([load("augments.json"), load("items.json"), load("champions.json"), load("meta.json"), load("verim.json"), load("tier.json").catch(() => null)]).then(async ([a, i, c, m, v, t]) => {
+      A = a; I = i; C = c; M = m; VERIM = v; TIER = t; AUG = new Map(); ITEM = new Map();
+      if (!C.some((x) => x.id === S.champ)) S.champ = C[0].id;
+      await loadChampVerim(S.champ);
+      for (const x of A) { x._short = game(x.d).replace(/<br>/g, " "); x._q = (x.n + " " + plain(x.d)).toLocaleLowerCase("tr"); AUG.set(x.id, x); }
+      for (const x of I) ITEM.set(x.id, x);
+      renderHero(false); renderStrip(); renderChips(); renderAugs();
+      if (!started) { started = true; route(); document.fonts.ready.then(moveInk); }
+    });
+  }
+  start();
+  // the desktop app fires this when its synced copy of the data has changed
+  addEventListener("gs-veri", () => start().catch(() => {}));
 })();
